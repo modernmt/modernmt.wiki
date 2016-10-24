@@ -36,6 +36,27 @@ The ModernMT API uses the HTTP status codes to identify which type of error has 
 * **Status `4xx`**: `CLIENT ERROR` - The API has detected a problem with the request made by the caller (a missing parameter or an nonexistent API).
 * **Status `5xx`**: `SERVER ERROR` -  The API has failed unexpectedly for an internal server error.
 
+## Input format
+
+MMT support XML input type for translations. XML tags are extracted from the source text, and re-inserted in the translation in the right position, based on the translation alignments.
+
+During the pre-processing:
+
+* XML Tags are identified and extracted from the text.
+* Pure text is then de-escaped: XML entities are replaced with the actual literal (e.g. **&amp;lt;** is replaced with char **&lt;**).
+
+The text is then translated by the decoder. During the post-processing step:
+
+* Text is then escaped following the XML conventions. Characters **&quot;**, **&apos;**, **&lt;**, **&gt;** and **&amp;** are escaped in **&amp;quot;**, **&amp;apos;**, **&amp;lt;**, **&amp;gt;** and **&amp;amp;**.
+* XML Tags are positioned in the translation based on the alignments. Tag's content is kept untouched.
+
+See the following example:
+
+* **Input**:         ```You&apos;ll see the <div id="example-div">example</div>!```
+* **Preprocessed**:  ```You 'll see the example !```
+* **Translation**:   ```Vedrai l' esempio !```
+* **Postprocessed**: ```Vedrai l&apos;<div id="example-div">esempio</div>!```
+
 ## Translation API
 
 ### `GET /translate`
