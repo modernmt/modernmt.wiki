@@ -61,3 +61,23 @@ $ ./mmt create en fr wmt-train-dir
 ```
 
 The corpus contains 575,799,111 source tokens and 1,247,735,635 total words.
+
+# Engine Tuning (optional)
+
+ModernMT engine translation quality can be increased by tuning its internal parameters providing unseen translation, called the `dev-set`. This process is very simple to run, but it can take several minutes, even hours depending on the size of the translation engine. 
+
+To launch the tuning process just run this command:
+```
+$ ./mmt tune
+```
+
+With the example data shipped with MMT, the process will take few minutes.
+After the tuning process has terminated, the engine will automatically use the new optimized parameters.
+No other action required.
+
+Tuning speed depends on many factors:
+ - Translation speed (bigger model, slower translations);
+ - Number of sentences as dev set for tuning;
+ - Luck. How close the random initial parameters are to the convergence.
+
+Expect a few hours for a 1B words model with 1000 sentences used for tuning.
