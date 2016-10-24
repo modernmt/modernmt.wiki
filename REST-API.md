@@ -3,7 +3,7 @@
 ModernMT comes with built in REST API that allows the user to control every single feature of MMT via a simple and powerful interface.
 
 ### Quick links
-* [Translation API]() reference
+* [Translation API](#translation-api) reference
 * [Context API]() reference
 * [Tag Projection API]() reference
 * [Domain API]() reference
@@ -35,3 +35,7 @@ The ModernMT API uses the HTTP status codes to identify which type of error has 
 * **Status `2xx`**: `OK` - The API returned successfully.
 * **Status `4xx`**: `CLIENT ERROR` - The API has detected a problem with the request made by the caller (a missing parameter or an nonexistent API).
 * **Status `5xx`**: `SERVER ERROR` -  The API has failed unexpectedly for an internal server error.
+
+## Translation API
+
+### `/translate`
