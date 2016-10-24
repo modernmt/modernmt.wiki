@@ -12,4 +12,4 @@ MMT will overcome four technology barriers that still hinder the wide adoption o
 ## Getting Started
 If you want to quickly install and run MMT, follow the steps in our [Readme](https://github.com/ModernMT/MMT#your-first-translation-with-mmt).
 
-Once tested the system with an example engine, we suggest to read our [API Documentation](https://github.com/ModernMT/MMT/wiki/REST-API); you can find all the details about ModernMT REST API, fundamental if you want to start using MMT in your own translation process.
+Once tested the system with an example engine, we suggest to read our [API Documentation](https://github.com/ModernMT/MMT/wiki/REST-API), you will find all the details about ModernMT REST API, fundamental if you want to start using MMT in your own translation process.
