@@ -257,3 +257,38 @@ $ curl -X POST --data "source_local_file=$(pwd)/examples/data/train/europarl.en&
     "status": 200
 }
 ```
+
+### `PUT /domains/:id`
+Add a sentence pair <source, target> to an existing domain.
+
+#### Example
+* Input:
+ * The sentence pair - `"This is an example"` and `"Questo è un esempio"`
+ * The domain id - `1`
+
+* Output:
+ * The domain to which the contribution has been added to - `id: 1, name: "ibm"`
+
+### Parameters
+The domain `id` is specified in the path.
+* `source`: the source phrase.
+* `target`: the target phrase.
+
+### Response
+A JSON domain object:
+* `id` the numerical id of the domain.
+* `name` the name of the domain.
+
+### CURL example
+```bash
+$ curl -X PUT --data 'source=This+is+an-example&target=Questo+è+un+esempio' 'http://localhost:8045/domains/1' | python -mjson.tool
+```
+```json
+{
+    "data": {
+        "id": 1,
+        "name": "ibm"
+    },
+    "status": 200
+}
+```
