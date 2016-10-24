@@ -1,6 +1,4 @@
-# Create an engine from scratch
-
-## How to prepare your data
+# How to prepare your data
 
 The easy way to increase the quality is to add more in-domain data.
 
@@ -46,7 +44,7 @@ data/wmt10.en
 data/wmt10.fr
 ```
 
-## Creating a large translation model
+# Creating a large translation model
 
 You can create a 1B words engine in around 3 hours of training using 16 Cores and 30GB of RAM.
 
