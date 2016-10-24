@@ -157,3 +157,68 @@ $ curl 'http://localhost:8045/tags-projection?sl=en&tl=it&s=%3Cbr%3Ehello%2C%20%
     "status": 200
 }
 ```
+
+## Domain API
+### `GET /domains`
+Lists all domains in the system.
+
+#### Example
+* Input: none
+
+* Output:
+ * Domain list - `ibm, microsoft, europarl`
+
+### Parameters
+No parameters required.
+
+### Response
+A JSON array of domain objects, for each object:
+* `id` the numerical id of the domain.
+* `name` the name of the domain.
+
+### CURL example
+```bash
+$ curl 'http://localhost:8045/domains' | python -mjson.tool
+```
+```json
+{
+    "data": [
+        {"id": 1,"name": "ibm"},
+        {"id": 2,"name": "microsoft"},
+        {"id": 3,"name": "europarl"}
+    ],
+    "status": 200
+}
+```
+
+### `GET /domains/:id`
+Get a domain by its numerical id.
+
+#### Example
+* Input:
+ * The domain id in the path - `1`
+
+* Output:
+ * The domain with id 1 - `id: 1, name: ibm`
+
+### Parameters
+The domain id in the URL path
+
+### Response
+A JSON domain object:
+* `id` the numerical id of the domain.
+* `name` the name of the domain.
+
+### CURL example
+```bash
+$ curl 'http://localhost:8045/domains/1' | python -mjson.tool
+```
+```json
+{
+    "data": {
+        "id": 1,
+        "name": "ibm"
+    },
+    "status": 200
+}
+```
