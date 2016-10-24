@@ -6,7 +6,7 @@ ModernMT comes with built in REST API that allows the user to control every sing
 * [Tag Projection API](#tag-projection-api) reference
 * [Domain API](#domain-api) reference
 
-## General Notes
+# General Notes
 All APIs responses have a common structure that allows the user to quickly understand if the request returned a valid output or if an error occurred. This is the positive response wireframe:
 ```json
 {
@@ -25,7 +25,7 @@ In case of error, the API will send back a response like the following:
 }
 ```
 
-## Error Codes
+# Error Codes
 In an error response you can always find `error.message` that contains a text that explains the error and `error.type` that is the id of the error.
 
 The ModernMT API uses the HTTP status codes to identify which type of error has occurred. The `status` field in the response is always the same as the HTTP status code, it is reported twice just for convenience.
@@ -34,7 +34,7 @@ The ModernMT API uses the HTTP status codes to identify which type of error has 
 * **Status `4xx`**: `CLIENT ERROR` - The API has detected a problem with the request made by the caller (a missing parameter or an nonexistent API).
 * **Status `5xx`**: `SERVER ERROR` -  The API has failed unexpectedly for an internal server error.
 
-## Input format
+# Input format
 
 MMT support XML input type for translations. XML tags are extracted from the source text, and re-inserted in the translation in the right position, based on the translation alignments.
 
@@ -55,7 +55,7 @@ See the following example:
 * **Translation**:   ```Vedrai l' esempio !```
 * **Postprocessed**: ```Vedrai l&apos;<div id="example-div">esempio</div>!```
 
-## Translation API
+# Translation API
 
 ### `GET /translate`
 The ```Translate``` API returns the translation of the provided text. The text is XML encoded and *can contain XML Tags*. Because each MMT Engine supports only one language pair in one direction, you don't need to specify the source and target languages.
@@ -99,7 +99,7 @@ $ curl 'http://localhost:8045/translate?q=This%20is%20an%20%3Cb%3Eexample%3C%2Fb
 }
 ```
 
-## Context API
+# Context API
 ### `GET /context`
 The `Context` API returns an array of the top domains matching the provided content. For each domain you obtain the consine similarity between the given context, and that domain.
 
@@ -140,7 +140,7 @@ $ curl 'http://localhost:8045/context?text=Mr+President' | python -mjson.tool
 }
 ```
 
-## Tag Projection API
+# Tag Projection API
 ### `GET /tags-projection`
 The `Tags Projection API` takes as input a source sentence and its translation and gives as output the translation with the tags projected from the source sentence.
 
@@ -177,7 +177,7 @@ $ curl 'http://localhost:8045/tags-projection?sl=en&tl=it&s=%3Cbr%3Ehello%2C%20%
 }
 ```
 
-## Domain API
+# Domain API
 ### `GET /domains`
 Lists all domains in the system.
 
