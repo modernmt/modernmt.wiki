@@ -222,3 +222,38 @@ $ curl 'http://localhost:8045/domains/1' | python -mjson.tool
     "status": 200
 }
 ```
+
+### `POST /domains`
+Creates a new domain by providing its content in parallel file or TMX format.
+
+#### Example
+* Input:
+ * The TMX file and domain name - `tmx: /path/to/user123.tmx, name: "User 123"`
+
+* Output:
+ * The domain just created - `id: 10, name: "User 123"`
+
+### Parameters
+* `source_local_file`: the path to the source file.
+* `target_local_file`: the path to the target file.
+* `tmx_local_file`: the path to the TMX file.
+* `name`: (optional) the name of the new domain, default is the filename.
+
+### Response
+A JSON domain object:
+* `id` the numerical id of the domain.
+* `name` the name of the domain.
+
+### CURL example
+```bash
+$ curl -X POST --data "source_local_file=$(pwd)/examples/data/train/europarl.en&target_local_file=$(pwd)/examples/data/train/europarl.it&name=European+Parliament" 'http://localhost:8045/domains' | python -mjson.tool
+```
+```json
+{
+    "data": {
+        "id": 4,
+        "name": "European Parliament"
+    },
+    "status": 200
+}
+```
