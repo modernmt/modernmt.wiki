@@ -1,5 +1,13 @@
 You can run MMT on a cluster in order to increase speed performance of the translation, tuning and evaluate processes. The MMT Cluster is able to automatically load balance the translation requests to the whole cluster, without single-point-of-failure.
 
+***
+
+**IMPORTANT NOTE ON 0.14-ALPHA RELEASE**
+
+The current version of MMT, release 0.14-alpha, does not support MMT Cluster. This is just a temporary problem and it will be solved in the official MMT v0.14 release.
+
+***
+
 Let's distribute MMT to a second machine. First, make sure ports 5016, 5017 and 8045 are open on both machines
 
 Login into the new machine and run
