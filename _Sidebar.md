@@ -1,7 +1,7 @@
 **Contents**
 * [ModernMT Wiki](/ModernMT/MMT/wiki/Home)
 * [Create engine from scratch](/ModernMT/MMT/wiki/Create-an-engine-from-scratch)
-* [MMT Cluser](/ModernMT/MMT/wiki/MMT-Cluster)
+* [MMT Cluster](/ModernMT/MMT/wiki/MMT-Cluster)
 
 **Developer's Guide**
 * [API Documentation](/ModernMT/MMT/wiki/API-Documentation)
