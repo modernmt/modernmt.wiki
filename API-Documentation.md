@@ -57,6 +57,8 @@ See the following example:
 
 # Translation API
 
+## Translate text
+
 ### `GET /translate`
 The ```Translate``` API returns the translation of the provided text. The text is XML encoded and *can contain XML Tags*. Because each MMT Engine supports only one language pair in one direction, you don't need to specify the source and target languages.
 
@@ -100,6 +102,9 @@ $ curl 'http://localhost:8045/translate?q=This%20is%20an%20%3Cb%3Eexample%3C%2Fb
 ```
 
 # Context API
+
+## Context Guessing
+
 ### `GET /context`
 The `Context` API returns an array of the top domains matching the provided content. For each domain you obtain the consine similarity between the given context, and that domain.
 
@@ -141,6 +146,9 @@ $ curl 'http://localhost:8045/context?text=Mr+President' | python -mjson.tool
 ```
 
 # Tag Projection API
+
+## Guessing the position of the tags
+
 ### `GET /tags-projection`
 The `Tags Projection API` takes as input a source sentence and its translation and gives as output the translation with the tags projected from the source sentence.
 
@@ -178,6 +186,9 @@ $ curl 'http://localhost:8045/tags-projection?sl=en&tl=it&s=%3Cbr%3Ehello%2C%20%
 ```
 
 # Domain API
+
+## List all domains
+
 ### `GET /domains`
 Lists all domains in the system.
 
@@ -210,6 +221,8 @@ $ curl 'http://localhost:8045/domains' | python -mjson.tool
 }
 ```
 
+## Get domain meta-data
+
 ### `GET /domains/:id`
 Get a domain by its numerical id.
 
@@ -241,6 +254,8 @@ $ curl 'http://localhost:8045/domains/1' | python -mjson.tool
     "status": 200
 }
 ```
+
+## Create a new empty domain
 
 ### `POST /domains`
 Creates a new domain by providing its content in parallel file or TMX format.
@@ -276,6 +291,8 @@ $ curl -X POST --data "source_local_file=$(pwd)/examples/data/train/europarl.en&
     "status": 200
 }
 ```
+
+## Add a sentence to a domain (Incremental Learning)
 
 ### `PUT /domains/:id`
 Add a sentence pair <source, target> to an existing domain.
