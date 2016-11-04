@@ -42,9 +42,8 @@ data/wmt10.fr
 
 If you need more data there is a good collection here:
 
-Parallel data: [Opus Website](http://opus.lingfil.uu.se)
-
-Monolingual data: [statmt.org](http://statmt.org/ngrams/)
+* Parallel data: [Opus Website](http://opus.lingfil.uu.se)
+* Monolingual data: [statmt.org](http://statmt.org/ngrams/)
 
 
 # Creating a large translation model
