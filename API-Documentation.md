@@ -73,7 +73,7 @@ The ```Translate``` API returns the translation of the provided text. The text i
 ### Parameters
 * `q`: the text to translate in XML format (XML tags accepted, text must be XML-encoded)
 * `context`: the context text to be used to translate the sentence (if *null*, no context will be used)
-* `context_array`: a JSON Array containing the exact context to be used (format is the same of the output of the `Context API`)
+* `context_weights`: the exact context to be used in a comma-separated key-value pairs `key1:score1,key2:score2,..` (i.e. 1:0.34,7:0.045)
 * `nbest`: the number of top best translations (default is 0)
 
 ### Response
