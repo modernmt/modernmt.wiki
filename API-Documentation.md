@@ -3,8 +3,8 @@ ModernMT comes with built in REST API that allows the user to control every sing
 ### Quick links
 * [Translation API](#translation-api) reference
 * [Context API](#context-api) reference
-* [Tag Projection API](#tag-projection-api) reference
 * [Domain API](#domain-api) reference
+* [Tag Projection API](#tag-projection-api) reference
 
 ## General Notes
 All APIs responses have a common structure that allows the user to quickly understand if the request returned a valid output or if an error occurred. This is the positive response wireframe:
@@ -141,46 +141,6 @@ $ curl 'http://localhost:8045/context?text=Mr+President' | python -mjson.tool
             "score": 0.008800022
         }
     ],
-    "status": 200
-}
-```
-
-# Tag Projection API
-
-## Guessing the position of the tags
-
-### `GET /tags-projection`
-The `Tags Projection API` takes as input a source sentence and its translation and gives as output the translation with the tags projected from the source sentence.
-
-#### Example
-* Input:
- * Source sentence - `"<br>hello, <b id="1">first<b id="2"> test<br>."`
- * Translation - `"ciao, primo test."`
-
-* Output:
- * Translation with tags - `"<br>ciao, <b id="1">primo<b id="2"> test<br>."`
-
-### Parameters
-* `s`: the XML encoded source sentence.
-* `t`: the XML encoded translation.
-* `sl`: the source language (RFC-3066).
-* `tl`: the target language (RFC-3066).
-* `d`: (optional) if equals to 1 then the source and target tokens and their alignments will be added to the json response.
-* `symmetrization`: (optional) possible values are `intersect`, `union`, `grow_diagonal_final_and` (default option) and `grow_diagonal`.
-
-### Response
-A JSON object representing the translation with the projected tags:
-* `translation` is a XML encoded string representing the translation with the tags projected from the source sentence.
-
-### CURL example
-```bash
-$ curl 'http://localhost:8045/tags-projection?sl=en&tl=it&s=%3Cbr%3Ehello%2C%20%3Cb%20id%3D%221%22%3Efirst%3Cb%20id%3D%222%22%3E%20test%3Cbr%3E.&t=ciao%2C%20primo%20test.' | python -mjson.tool
-```
-```json
-{
-    "data": {
-        "translation": "<br>ciao, <b id=\"1\">primo<b id=\"2\"> test<br>."
-    },
     "status": 200
 }
 ```
@@ -324,6 +284,46 @@ $ curl -X PUT --data 'source=This+is+an-example&target=Questo+è+un+esempio' 'ht
     "data": {
         "id": 1,
         "name": "ibm"
+    },
+    "status": 200
+}
+```
+
+# Tag Projection API
+
+## Guessing the position of the tags
+
+### `GET /tags-projection`
+The `Tags Projection API` takes as input a source sentence and its translation and gives as output the translation with the tags projected from the source sentence.
+
+#### Example
+* Input:
+ * Source sentence - `"<br>hello, <b id="1">first<b id="2"> test<br>."`
+ * Translation - `"ciao, primo test."`
+
+* Output:
+ * Translation with tags - `"<br>ciao, <b id="1">primo<b id="2"> test<br>."`
+
+### Parameters
+* `s`: the XML encoded source sentence.
+* `t`: the XML encoded translation.
+* `sl`: the source language (RFC-3066).
+* `tl`: the target language (RFC-3066).
+* `d`: (optional) if equals to 1 then the source and target tokens and their alignments will be added to the json response.
+* `symmetrization`: (optional) possible values are `intersect`, `union`, `grow_diagonal_final_and` (default option) and `grow_diagonal`.
+
+### Response
+A JSON object representing the translation with the projected tags:
+* `translation` is a XML encoded string representing the translation with the tags projected from the source sentence.
+
+### CURL example
+```bash
+$ curl 'http://localhost:8045/tags-projection?sl=en&tl=it&s=%3Cbr%3Ehello%2C%20%3Cb%20id%3D%221%22%3Efirst%3Cb%20id%3D%222%22%3E%20test%3Cbr%3E.&t=ciao%2C%20primo%20test.' | python -mjson.tool
+```
+```json
+{
+    "data": {
+        "translation": "<br>ciao, <b id=\"1\">primo<b id=\"2\"> test<br>."
     },
     "status": 200
 }
