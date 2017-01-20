@@ -37,9 +37,6 @@ None.
 </table>
 
 ### Node Fields
-                    "channelsPositions": {"0": 0, "1": 0},
-                    "status": "READY",
-                    "uuid": "96ac510a-f75f-4f0a-b4c7-a24a953cc4a6"
 <table>
 <tr>
   <td valign="top"><b>channelsPositions</b></td>
