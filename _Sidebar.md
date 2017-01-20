@@ -6,7 +6,7 @@
 **Developer's Guide**
 * [[Testing Framework|Testing-Framework]]
 * [[API Documentation|API-Documentation]]
-  * [[GET /translate|api-get-translate]]
+  * [[GET /translate|api-translate]]
   * [[GET /context-vector|api-get-context-vector]]
   * [[POST /domains|api-post-domains]]
   * [[GET /domains/:id|api-get-domains-id]]
