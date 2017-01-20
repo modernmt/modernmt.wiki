@@ -2,23 +2,23 @@ ModernMT comes with built in REST API that allows the user to control every sing
 
 ## Methods
 ### Translation
-* [[GET /translate|api-translate]] - Translate text
-* [[GET /context-vector|api-get-context-vector]] - Context Vector guessing from raw text
+* [[<code>GET /translate</code>|api-translate]] - Translate text
+* [[<code>GET /context-vector</code>|api-get-context-vector]] - Context Vector guessing from raw text
 
 ### Domain
-* [[POST /domains|api-create-domain]] - Create a new empty domain
-* [[GET /domains/:id|api-get-domain]] - Get a domain's metadata given its id
-* [[PUT /domains/:id/corpus|api-add-to-domain]] - Add parallel text to domain corpus
-* [[DELETE /domains/:id|api-delete-domain]] - Remove a domain from the system
-* [[GET /domains|api-list-all-domains]] - List all domains in the system
-* [[GET /domains/imports/:id|api-get-import-job]] - Retrieve the status of an import job
+* [[<code>POST /domains</code>|api-create-domain]] - Create a new empty domain
+* [[<code>GET /domains/:id</code>|api-get-domain]] - Get a domain's metadata given its id
+* [[<code>PUT /domains/:id/corpus</code>|api-add-to-domain]] - Add parallel text to domain corpus
+* [[<code>DELETE /domains/:id</code>|api-delete-domain]] - Remove a domain from the system
+* [[<code>GET /domains</code>|api-list-all-domains]] - List all domains in the system
+* [[<code>GET /domains/imports/:id</code>|api-get-import-job]] - Retrieve the status of an import job
 
 ### Tags Projection
-* [[GET /tags-projection|api-project-tags]] - Guess the position of the tags in the provided translation
+* [[<code>GET /tags-projection</code>|api-project-tags]] - Guess the position of the tags in the provided translation
 
 ### Admin
-* [[GET /_build|api-get-server-build]] - Get the build number of the server
-* [[GET /_stat|api-get-server-statistics]] - Get server statistics
+* [[<code>GET /_build</code>|api-get-server-build]] - Get the build number of the server
+* [[<code>GET /_stat</code>|api-get-server-statistics]] - Get server statistics
 
 ## General Notes
 All APIs responses have a common structure that allows the user to quickly understand if the request returned a valid output or if an error occurred. This is the positive response wireframe:
