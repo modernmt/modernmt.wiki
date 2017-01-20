@@ -2,23 +2,23 @@ ModernMT comes with built in REST API that allows the user to control every sing
 
 ## Methods
 ### Translation
-* [[GET /translate|api-get-translate]] - Translate text
+* [[GET /translate|api-translate]] - Translate text
 * [[GET /context-vector|api-get-context-vector]] - Context Vector guessing from raw text
 
 ### Domain
-* [[POST /domains|api-post-domains]] - Create a new empty domain
-* [[GET /domains/:id|api-get-domains-id]] - Get a domain's metadata given its id
-* [[PUT /domains/:id/corpus|api-put-domains-id-corpus]] - Add parallel text to domain corpus
-* [[DELETE /domains/:id|api-delete-domains-id]] - Remove a domain from the system
-* [[GET /domains|api-get-domains]] - List all domains in the system
-* [[GET /domains/imports/:id|api-get-domains-imports-id]] - Retrieve the status of an import job
+* [[POST /domains|api-create-domain]] - Create a new empty domain
+* [[GET /domains/:id|api-get-domain]] - Get a domain's metadata given its id
+* [[PUT /domains/:id/corpus|api-add-to-domain]] - Add parallel text to domain corpus
+* [[DELETE /domains/:id|api-delete-domain]] - Remove a domain from the system
+* [[GET /domains|api-list-all-domains]] - List all domains in the system
+* [[GET /domains/imports/:id|api-get-import-job]] - Retrieve the status of an import job
 
 ### Tags Projection
-* [[GET /tags-projection|api-get-tags-projection]] - Guess the position of the tags in the provided translation
+* [[GET /tags-projection|api-project-tags]] - Guess the position of the tags in the provided translation
 
 ### Admin
-* [[GET /_build|api-get-_build]] - Get the build number of the server
-* [[GET /_stat|api-get-_stat]] - Get server statistics
+* [[GET /_build|api-get-server-build]] - Get the build number of the server
+* [[GET /_stat|api-get-server-statistics]] - Get server statistics
 
 ## General Notes
 All APIs responses have a common structure that allows the user to quickly understand if the request returned a valid output or if an error occurred. This is the positive response wireframe:
