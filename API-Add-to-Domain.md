@@ -59,4 +59,4 @@ http://localhost:8045/domains/:id/corpus
 </table>
 
 ## Response Fields
-The response object is an *ImportJob*, for more details please have a look at the [[<code>API Get Import Job</code>|api-get-import-job]].
+The response object is an *ImportJob*, for more details please have a look at the [[API Get Import Job|api-get-import-job]] documentation.
