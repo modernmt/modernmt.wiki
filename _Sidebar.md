@@ -1,12 +1,19 @@
 **Contents**
-* [ModernMT Wiki](/ModernMT/MMT/wiki/Home)
-* [Create engine from scratch](/ModernMT/MMT/wiki/Create-an-engine-from-scratch)
-* [MMT Cluster](/ModernMT/MMT/wiki/MMT-Cluster)
+* [[ModernMT Wiki|Home]]
+* [[Create engine from scratch|Create-an-engine-from-scratch]]
+* [[MMT Cluster|MMT-Cluster]]
 
 **Developer's Guide**
-* [Testing Framework](/ModernMT/MMT/wiki/Testing-Framework)
-* [API Documentation](/ModernMT/MMT/wiki/API-Documentation)
-  * [Translation API](/ModernMT/MMT/wiki/API-Documentation#translation-api)
-  * [Context API](/ModernMT/MMT/wiki/API-Documentation#context-api)
-  * [Tag Projection API](/ModernMT/MMT/wiki/API-Documentation#tag-projection-api)
-  * [Domain API](/ModernMT/MMT/wiki/API-Documentation#domain-api)
+* [[Testing Framework|Testing-Framework]]
+* [[API Documentation|API-Documentation]]
+  * [[GET /translate|api-get-translate]]
+  * [[GET /context-vector|api-get-context-vector]]
+  * [[POST /domains|api-post-domains]]
+  * [[GET /domains/:id|api-get-domains-id]]
+  * [[PUT /domains/:id/corpus|api-put-domains-id-corpus]]
+  * [[DELETE /domains/:id|api-delete-domains-id]]
+  * [[GET /domains|api-get-domains]]
+  * [[GET /domains/imports/:id|api-get-domains-imports-id]]
+  * [[GET /tags-projection|api-get-tags-projection]]
+  * [[GET /_build|api-get-_build]]
+  * [[GET /_stat|api-get-_stat]]
