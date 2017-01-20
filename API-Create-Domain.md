@@ -12,7 +12,7 @@ curl -X POST http://localhost:8045/domains -d "name=MyDomain" | python -mjson.to
 ```
 
 ## Description
-This method create a brand new empty Domain.
+This method creates a brand new empty domain.
 
 ## Resource URL
 http://localhost:8045/domains
