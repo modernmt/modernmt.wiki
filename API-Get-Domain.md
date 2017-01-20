@@ -24,7 +24,7 @@ None. The id of the domain is specified directly in the URL.
 <table>
 <tr>
   <td valign="top"><b>id</b></td>
-  <td>The id of the domain just created.</td>
+  <td>The id of the domain.</td>
 </tr>
 <tr>
   <td valign="top"><b>name</b></td>
