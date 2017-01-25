@@ -2,9 +2,9 @@ You can run MMT on a cluster in order to increase speed performance of the trans
 
 ***
 
-**IMPORTANT NOTE ON 0.14-ALPHA RELEASE**
+**IMPORTANT NOTE ON 0.14 RELEASE**
 
-The current version of MMT, release 0.14-alpha, does not support MMT Cluster. This is just a temporary problem and it will be solved in the official MMT v0.14 release.
+The current version of MMT, release 0.14, does not support MMT Cluster. This is just a temporary problem and it will be solved in a future release.
 
 ***
 
