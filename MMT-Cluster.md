@@ -3,7 +3,7 @@ A MMT Cluster is a group of machines running separate instances of the same tran
 Each machine in the cluster exposes the same [REST APIs](https://github.com/ModernMT/MMT/wiki/API-Documentation) as a standalone MMT instance. When a member of the cluster receives an HTTP request, however, it redirects it across the whole cluster in order to improve performances and prevent the presence of single-points-of-failures.
 
 
-**NOTE ON 0.14 RELEASE**
+**NOTE ON 0.14 RELEASE**  
 MMT release 0.14.x, did not support MMT Cluster. 
 This issue was solved in release 0.15. 
 
@@ -38,7 +38,7 @@ Wait till the engine is running, then login into your follower machine and execu
 ```bash 
 ./mmt start --join 10.30.4.2
 ```
-Congratulations! You have now set up your MMT cluster.
+**Congratulations! You have now set up your MMT cluster!**
 
 You can now query the [REST APIs](https://github.com/ModernMT/MMT/wiki/API-Documentation) on both machines, check that they answer correctly and that all updates are propagated to both of them.
 ```
@@ -62,8 +62,6 @@ More in detail:
 
 When initially connecting to the leader, a new machine will read all the messages in the Kafka topics. 
 As a consequence, as long as its initial configuration is compatible to the initial configuration of the leader, the new follower will be updated to the host current state.
-
-
 
 
 ## Advices for AWS users
