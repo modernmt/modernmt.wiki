@@ -2,7 +2,7 @@ A MMT Cluster is a group of machines running separate instances of the same tran
 
 Each machine in the cluster exposes the same [REST APIs](https://github.com/ModernMT/MMT/wiki/API-Documentation) as a standalone MMT instance. When a member of the cluster receives an HTTP request, however, it redirects it across the whole cluster in order to improve performances and prevent the presence of single-points-of-failures.
 
-**Note that:** MMT release 0.14.x, did not support MMT Cluster. 
+**Note that:** MMT release 0.14.x did not support MMT Cluster.  
 This issue was solved in release 0.15. 
 
 
