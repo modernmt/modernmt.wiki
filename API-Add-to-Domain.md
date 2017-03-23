@@ -1,4 +1,28 @@
-## Quick example
+## Quick example: adding a TMX file to an already existing domain
+
+```bash
+curl -X PUT -H "Content-Type: multipart/form-data" \
+     -F "content=@<path_to_your_tmx> \
+     -F "content_type=tmx" \
+     http://localhost:8045/domains/2/corpus \
+     | python -mjson.tool
+
+{
+    "data": {
+        "begin": 0,
+        "dataChannel": 0,
+        "domain": 2,
+        "end": 2408,
+        "id": "00000000-0000-0000-0000-000000000001",
+        "progress": 0.0,
+        "size": 2409
+    },
+    "status": 200
+}
+```
+
+
+## Quick example: adding a single contribution to an already existing domain
 ```bash
 curl -X PUT http://localhost:8045/domains/2/corpus \
      -d "source=Hello Mike!" \
@@ -19,13 +43,23 @@ curl -X PUT http://localhost:8045/domains/2/corpus \
 }
 ```
 
+
 ## Description
 This method appends parallel text to a domain corpus. It is possible to append a single translation unit (source/translation pair) or and entire file in TMX format.
 
 Adding more data to a domain can improve the quality of the translation of ModernMT; appending post-edited segments for example is the best way to let MMT learn from corrections made by professional translators and be also able to adapt translation output to the peculiar translator's taste.
 
+
+## Adding resources to a new domain
+First create the new domain sending a request to the [specific REST API](https://github.com/ModernMT/MMT/wiki/API-Create-Domain).
+
+After that, you can add the resource to the new domain with one of the two commands described above, depending on which kind of resource you want to upload (either a TMX file or a single contribution).
+Make sure you Use the ID of the newly created domain and make sure you use the suitable command.
+
+
 ## Resource URL
 http://localhost:8045/domains/:id/corpus
+
 
 ## Parameters
 <table>
@@ -57,6 +91,7 @@ http://localhost:8045/domains/:id/corpus
       <br><br>Example: <i>tmx</i></td>
 </tr>
 </table>
+
 
 ## Response Fields
 The response object is an *ImportJob*, for more details please have a look at the [[API Get Import Job|api-get-import-job]] documentation.
