@@ -1,4 +1,4 @@
-## Quick example: adding a TMX file to an already existing domain
+## Adding a TMX file to an already existing domain
 
 ```bash
 curl -X PUT -H "Content-Type: multipart/form-data" \
@@ -22,7 +22,7 @@ curl -X PUT -H "Content-Type: multipart/form-data" \
 ```
 
 
-## Quick example: adding a single contribution to an already existing domain
+## Adding a single contribution to an already existing domain
 ```bash
 curl -X PUT http://localhost:8045/domains/2/corpus \
      -d "source=Hello Mike!" \
