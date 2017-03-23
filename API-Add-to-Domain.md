@@ -1,4 +1,6 @@
-## Adding a TMX file to an already existing domain
+## Quick Example
+
+### Adding a TMX file to an already existing domain
 
 ```bash
 curl -X PUT -H "Content-Type: multipart/form-data" \
@@ -22,7 +24,7 @@ curl -X PUT -H "Content-Type: multipart/form-data" \
 ```
 
 
-## Adding a single contribution to an already existing domain
+### Adding a single contribution to an already existing domain
 ```bash
 curl -X PUT http://localhost:8045/domains/2/corpus \
      -d "source=Hello Mike!" \
@@ -50,7 +52,7 @@ This method appends parallel text to a domain corpus. It is possible to append a
 Adding more data to a domain can improve the quality of the translation of ModernMT; appending post-edited segments for example is the best way to let MMT learn from corrections made by professional translators and be also able to adapt translation output to the peculiar translator's taste.
 
 
-## Adding resources to a new domain
+### Adding resources to a new domain
 First create the new domain sending a request to the [specific REST API](https://github.com/ModernMT/MMT/wiki/API-Create-Domain).
 
 After that, you can add the resource to the new domain with one of the two commands described above, depending on which kind of resource you want to upload (either a TMX file or a single contribution).
