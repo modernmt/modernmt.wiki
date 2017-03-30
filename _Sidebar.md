@@ -2,6 +2,7 @@
 * [[ModernMT Wiki|home]]
 * [[Create engine from scratch|create-an-engine-from-scratch]]
 * [[MMT Cluster|mmt-cluster]]
+* [[FAQs|faqs]]
 
 **Developer's Guide**
 * [[Testing Framework|testing-framework]]
