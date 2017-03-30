@@ -4,7 +4,7 @@
 
 ```bash
 curl -X PUT -H "Content-Type: multipart/form-data" \
-     -F "content=@<path_to_your_tmx>" \
+     -F "content=@<absolute_path_to_your_tmx>" \
      -F "content_type=tmx" \
      http://localhost:8045/domains/2/corpus \
      | python -mjson.tool
