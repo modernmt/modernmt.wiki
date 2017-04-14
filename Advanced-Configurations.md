@@ -96,7 +96,9 @@ Valid api attributes include:
          </tr>
       </table>  
 
-  
+{empty} +
+{empty} +
+{empty} +  
 # Datastream Configuration
 To define the way the engine should connect to a data stream, add a "datastream" XML element, child to the "node" XML element. Valid datastream attributes are:
   <table>
