@@ -383,8 +383,10 @@ Valid "**db**" attributes are:
    
 # Interesting Examples
 
-Here are some examples of engine.xconf configuration files.
-
+Here are some examples of how engine.xconf files cah be used to configure nodes for various scenarios.
+  
+&nbsp;     
+  
 ## Example 1: Single Node
 
 This is a sample configuration for an MMT engine named 'default' working alone and exposing its REST APIs on port 8045. During the execution of `./mmt start`, the engine itself launches the database process with port 8042 and the data stream process with port 8092; during the execution of `./mmt stop`, these processes are stopped as well.
@@ -396,9 +398,13 @@ This is a sample configuration for an MMT engine named 'default' working alone a
     <engine source-language="<your_src_lang>" target-language="<your_trg_lang>"/>
 </node>
 ```
+
+<img align="middle" src="https://cloud.githubusercontent.com/assets/6909990/25183773/d2da241c-2518-11e7-9986-bd471bf0b148.png" width="250">
+    
+&nbsp;   
+      
 This is the simplest configuration for an MMT node, and it is implemented by the default auto-generated engine.xconf file. This setup is the ideal one for working on home computers.  
-  
-   
+
 As an alternative, you may want your MMT engine to use already launched suitable database and data stream instances running on your machine.  
 You can set the database and datastream types as "standalone" (in opposition to the default "embedded" type) and you can also specify their ports, that may be different from the default ones: 
 
@@ -407,18 +413,86 @@ You can set the database and datastream types as "standalone" (in opposition to 
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <engine source-language="<your_src_lang>" target-language="<your_trg_lang>"/>
-    <datastream type="standalone" port="8000 "/>
-    <db type="standalone" port="9000" />
+    <datastream type="standalone" port="<your_data_stream_port>" />
+    <db type="standalone" port="<your_db_port>" />
 </node>
 ```
 
-That's it. 
+That's it!
 Of course, if a service is running in standalone mode, it will not be stopped by the `./mmt stop` command.
+  
+&nbsp;     
+    
    
-   
-   
-## Example 2: Cluster with leader-followers style
-This configuration lets 
+## Example 2: Leader-Followers Cluster
 
-## Example 3: Cluster with peer-to-peer style
-This configuration lets 
+In an MMT cluster with a Leader-Followers style:
+ - the Leader is a node that hosts, in addition to an engine, both the database process and the data stream process.
+ - the Followers join the cluster using any of its members as an entry point, and connect directly to the Leader's database and data stream.
+
+This configuration is the correct one for Followers .
+
+The Leader may be configured as shown in [Example 1](#example-1-single-node), and it should be started as first in order to make sure the Database and data stream processes are running when the Followers try to connect.
+
+  
+The Followers, on the contrary, require a slightly different configuration.
+For sake of simplicity let's say that all nodes use default ports and names, and that Followers will use as an entry point the Leader (this it's not compulsory: they may use any node that already is a cluster member):
+
+```xml
+<node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
+      xmlns="http://www.modernmt.eu/schema/config"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" />
+    <network>
+         <join>
+              <member host="31.41.59.3" port="5016" />
+         </join> 
+    </network>
+    <datastream host="31.41.59.3" />
+    <db host="31.41.59.3" />
+</node>
+```
+   
+<img align="middle" src="https://cloud.githubusercontent.com/assets/6909990/25183771/d2b034fe-2518-11e7-8847-30bdc93a184e.png" width="300">
+  
+&nbsp;   
+      
+Note that Follower nodes **do not need to know whether the database and the datastream are embedded or standalone to the Leader**. Database and data stream types can therefore be omitted in the configuration.
+    
+As an alternative to the previous configuration, Followers can keep the default engine.xconf configuration and be started with the -join--leader options set to the Leader host:
+```./mmt start -join--leader 31.41.59.3```
+    
+&nbsp;     
+  
+## Example 3: Peer-To-Peer Cluster
+In an MMT cluster with peer-to-peer style, the database and the data stream processes run in a cluster member, but separate machines.
+Therefore all nodes have the same role, and the Leader's single-point-of-failure is avoided.
+Moreover, the specified database and data stream hosts may hide replication and load balancing techniques, ensuring fault-tolerance of the system.
+  
+As before, for sake of simplicity let's use default ports and names; moreover, let's consider node 31.41.59.1 as the first node to start and the one that everyone tries to join to.
+  
+Note that when the first node is started there are no cluster members to join. As a consequence, the first node does not need any <join> nodes, and all the other nodes may use the first one as an entry point to the cluster (again, this is not compulsory: they may use any node that already is a cluster member).
+
+Here is the configuration of taby node but the first:
+
+```xml
+<node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
+      xmlns="http://www.modernmt.eu/schema/config"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" />
+    <network>
+         <join>
+              <member host="31.41.59.1" port="5016" />
+         </join> 
+    </network>
+    <datastream host="27.18.28.2" />
+    <db host="27.18.28.1" />
+</node>
+```
+   
+<img src="https://cloud.githubusercontent.com/assets/6909990/25183772/d2cb7c6e-2518-11e7-9469-fcb9209af89d.png" width="450">
+   
+&nbsp;   
+   
+Note that, as in [Example 2](#example-2-leader-followers-cluster), the nodes do not need to specify the datastream and db type.
+
