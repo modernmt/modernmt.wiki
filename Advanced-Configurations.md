@@ -5,7 +5,8 @@ Or you can just [skip to some interesting configuration examples](#interesting-e
 
 # Configuration 
 
-The engine.xconf file is automatically generated during the engine creation and training (launched with the `./mmt create` command). By default it looks like this:
+The engine.xconf file is automatically generated during the engine creation and training (launched with the `./mmt create` command). By default it looks like this and it already provides a valid configuration.
+
 
 ```xml
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
@@ -15,8 +16,8 @@ The engine.xconf file is automatically generated during the engine creation and 
 </node>
 ```
 
-This engine.xconf file already provides a valid setting.
-However it is possible to configure properties by adding XML elements and attributes under the element “node”. Here is an example of a fully configured file:
+It is possible to configure properties by adding XML elements and attributes under the element “node”. 
+Here is an example of a fully configured file:
 
 ```xml
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
@@ -28,19 +29,15 @@ However it is possible to configure properties by adding XML elements and attrib
     <network interface="10.5.10.237" port="5555">
          <api port="8000" root="test" />
          <join>
-              <member host="200.200.200.200" port="5015" />
-              <member host="210.210.210.210" port="5016" />
-              <member host="220.220.220.220" port="5017" />
-         </join>
- 
+              <member host="16.51.92.1" port="5015" />
+              <member host="16.51.92.2" port="5016" />
+              <member host="16.51.92.3" port="5017" />
+         </join> 
     </network>
-    <datastream enable="true"/>
-    <db enable="true">
-
+    <datastream enable="true" type ="standalone" host="16.51.92.4" port="9093"/>
+    <db enable="true" type="standalone" host="16.51.92.4" port="9043" />
 </node>
 ```
-
-
 
 Customizable properties include:
  * [Engine Configuration](#engine-configuration)
@@ -65,8 +62,8 @@ The general features of the engine are described in the **auto-generated "engine
   <tr>
     <th>Attribute name</th>
     <th>Description</th>
-    <th>Acceptable values</th>
-    <th>Default value</th>
+    <th>Valid Values</th>
+    <th>Default Value</th>
   </tr>
   <tr>
     <td valign="top"><b>name</b></td>
@@ -96,7 +93,7 @@ It is possible to add XML elements to the "engine" XML element to configure cert
   <tr>
     <th>Attribute name</th>
     <th>Description</th>
-    <th>Acceptable values</th>
+    <th>Valid Values</th>
     <th>Default value</th>
   </tr>
   <tr>
@@ -112,7 +109,7 @@ It is possible to add XML elements to the "engine" XML element to configure cert
   </tr>  
   <tr>
     <td valign="top"><b>threads</b></td>
-    <td>the number of threads to allocate for the decoder</td>
+    <td>the number of threads that the decoder will employ</td>
     <td> -- </td>
     <td> if there is only one core, <i>one single thread</i>; 
          else as many threads as <i>2/3 of the cores number</i> </td>
@@ -132,7 +129,7 @@ Valid network attributes are:
   <tr>
     <th>Attribute name</th>
     <th>Description</th>
-    <th>Acceptable values</th>
+    <th>Valid Values</th>
     <th>Default value</th>
   </tr>
   <tr>
@@ -149,7 +146,7 @@ Valid network attributes are:
   </tr>            
 </table>
 
-More specific network settings, such as the REST APIs and the cluster joining configurations, require the definition of additional XML elements as children to the "network" XML element.
+More specific network settings, such as the REST APIs and the cluster joining configurations, require the definition of specific XML elements under "network".
 
 * **api**: the configuration of the REST Server that this engine uses to expose REST APIs can be set in a new "api" XML element, child to the "network" element. 
 Valid api attributes include:
@@ -157,7 +154,7 @@ Valid api attributes include:
    <tr>
      <th>Attribute name</th>
      <th>Description</th>
-     <th>Acceptable values</th>
+     <th>Valid Values</th>
      <th>Default value</th>
    </tr>
    <tr>
@@ -194,8 +191,8 @@ Valid api attributes include:
          <tr>
            <th>Attribute name</th>
            <th>Description</th>
-           <th>Acceptable values</th>
-           <th>Default value</th>
+           <th>Valid Values</th>
+           <th>Default Value</th>
          </tr>
          <tr>
            <td valign="top"><b>host</b></td>
@@ -205,7 +202,7 @@ Valid api attributes include:
          </tr>  
          <tr>
            <td valign="top"><b>port</b></td>
-           <td>the logic port on which the current member handles cluster communications</td>
+           <td>the cluster communications port</td>
            <td> -- </td>
            <td> -- </td>
          </tr>
@@ -219,7 +216,7 @@ To define the way the engine should connect to a data stream, add a "datastream"
   <tr>
     <th>Attribute name</th>
     <th>Description</th>
-    <th>Acceptable values</th>
+    <th>Valid Values</th>
     <th>Default value</th>
   </tr>          
   <tr>
@@ -227,20 +224,18 @@ To define the way the engine should connect to a data stream, add a "datastream"
     <td>it defines wether this engine should use a data stream</td>
     <td>  
       <ul>
-        <li><i>true</i>: the engine launches or connects to a data stream server</li>
+        <li><i>true</i>: the engine launches or connects to a data stream</li>
         <li><i>false</i>: the engine does not use any data streams</li>
     </td>
     <td> <i>true</i>
   </tr>
   <tr>
     <td valign="top"><b>type</b></td>
-    <td>the kind of relationship between the data stream server and this engine</td>
+    <td>the relationship between the data stream server and this engine</td>
     <td> 
       <ul>
-        <li><i>embedded</i>: this engine node will either launch its own data strean server or it will
-                             connect to a Leader node data strean if the join option is set
-        <li><i>standalone</i>: the engine will connect to a data stream server running in a separate machine,
-                                without joining it in a MMT cluster</li>
+        <li><i>embedded</i>: if *host* is localhost the engine will launch its own data stream server</li>
+        <li><i>standalone</i>: the engine will connect to a running (local or remote) data stream server</li>
       </ul>
     </td> 
     <td> <i>embedded</i> </td>
@@ -287,10 +282,8 @@ To define the way the engine should connect to the Database, add a "db" XML elem
     <td>the kind of relationship between the database server and this engine</td>
     <td> 
       <ul>
-        <li><i>embedded</i>: this engine node will either launch its own database or it will
-                             connect to a Leader node database if the join option is set
-        <li><i>standalone</i>: the engine will connect to a database running in a separate machine,
-                                without joining it in a MMT cluster</li>
+        <li><i>embedded</i>: if *host* is localhost the engine will launch its own database server</li>
+        <li><i>standalone</i>: the engine will connect to a running (local or remote) database server</li>
       </ul>
     </td> 
     <td> <i>embedded</i> </td>
