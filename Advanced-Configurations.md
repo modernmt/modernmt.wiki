@@ -56,6 +56,17 @@ Please note that, if you launch again the `./mmt create` command for a certain e
 
 The general features of the engine are described in the **auto-generated "engine" XML element, child to the "node" XML element**.
 
+Here is an example of a fully configured "engine" XML element:
+```xml
+<node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
+      xmlns="http://www.modernmt.eu/schema/config"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <engine source-language="en" target-language="it" name="my_engine">
+        <decoder threads="5" />
+    </engine>
+
+
+
 **The engine attributes are auto-generated at the engine creation and they should not be altered in any way**.
 
 <table>
@@ -88,7 +99,10 @@ The general features of the engine are described in the **auto-generated "engine
 
 It is possible to add XML elements to the "engine" XML element to configure certain specific components:
 
-* **decoder**: adding a "decoder" element it is possible to set the features of the translatio decoder to employ. Valid decoder attributes include:
+## Decoder
+
+Adding a "decoder" element it is possible to set the features of the translation decoder to use. 
+Valid decoder attributes include:
   <table>
   <tr>
     <th>Attribute name</th>
@@ -101,18 +115,19 @@ It is possible to add XML elements to the "engine" XML element to configure cert
     <td>It defines wether the engine should use a decoder or not</td>
     <td> 
       <ul>
-        <li><i>true</i>: the engine launches and employs a MOSES decoder</li>         
-        <li><i>false</i>: the engine does not employ any decoders </li>
+        <li><i>true</i>: the engine launches and uses a MOSES decoder</li>         
+        <li><i>false</i>: the engine does not use any decoders </li>
       </ul>
     </td>
     <td> <i>true</i> </td>
   </tr>  
   <tr>
     <td valign="top"><b>threads</b></td>
-    <td>the number of threads that the decoder will employ</td>
+    <td> number of threads that the decoder will use</td>
     <td> -- </td>
-    <td> if there is only one core, <i>one single thread</i>; 
-         else as many threads as <i>2/3 of the cores number</i> </td>
+    <td> <li>if there is only one core: <i>1</i>; </li>
+         <li>if there are N threads: <i>2N/3</i>; </li>
+    </td>
    </tr>
    </table>
 &nbsp;      
