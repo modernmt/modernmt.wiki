@@ -78,7 +78,7 @@ Furthermore, the data stream and database host may hide replication and load bal
 
 It is even possible to make separate MMT clusters use the same database and data stream processes (employing, of course, different instances and channels).
 
-As in the Leader-FollOwerS architecture, when initially connecting to the data stream a new node readS all the messages in the data stream, thus updating to the cluster current state.
+As in the Leader-Followers architecture, when initially connecting to the data stream a new node readS all the messages in the data stream, thus updating to the cluster current state.
   
 <img src="https://cloud.githubusercontent.com/assets/6909990/25183772/d2cb7c6e-2518-11e7-9469-fcb9209af89d.png" width="450">
 
