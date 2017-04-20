@@ -464,8 +464,8 @@ As an alternative to the previous configuration, Followers can keep the default 
     
 &nbsp;     
   
-## Example 3: Peer-To-Peer Cluster
-In an MMT cluster with peer-to-peer style, the database and the data stream processes run in a cluster member, but separate machines.
+## Example 3: Peer-to-Peer Cluster
+In an MMT cluster with Peer-to-Peer style, the database and the data stream processes run in a cluster member, but separate machines.
 Therefore all nodes have the same role, and the Leader's single-point-of-failure is avoided.
 Moreover, the specified database and data stream hosts may hide replication and load balancing techniques, ensuring fault-tolerance of the system.
   
