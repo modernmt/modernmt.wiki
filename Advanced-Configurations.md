@@ -473,7 +473,7 @@ As before, for sake of simplicity let's use default ports and names; moreover, l
   
 Note that when the first node is started there are no cluster members to join. As a consequence, the first node does not need any <join> nodes, and all the other nodes may use the first one as an entry point to the cluster (again, this is not compulsory: they may use any node that already is a cluster member).
 
-Here is the configuration of taby node but the first:
+Here is the configuration of any node but the first:
 
 ```xml
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
