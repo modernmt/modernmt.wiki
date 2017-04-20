@@ -2,6 +2,7 @@
 * [[ModernMT Wiki|home]]
 * [[Create engine from scratch|create-an-engine-from-scratch]]
 * [[MMT Cluster|mmt-cluster]]
+* [[Advanced Configurations|advanced-configurations]]
 * [[FAQs|faqs]]
 
 **Developer's Guide**
