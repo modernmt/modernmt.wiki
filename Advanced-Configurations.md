@@ -16,7 +16,7 @@ The engine.xconf file is automatically generated during the engine creation and 
 ```
 
 It is possible to configure properties by adding XML elements and attributes under the element “node”. 
-Here is an example of a fully configured file:
+Here is an example of a configured file:
 
 ```xml
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
