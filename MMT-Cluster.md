@@ -8,34 +8,33 @@ This issue was solved in release 0.15.
 
 # Setting up a MMT cluster
 
-Let's set up a simple MMT cluster with just two machines.
-
 First of all, you should set up on each machine a separate instance of the same translation engine.
-Make sure ports 5016, 8045, 9092 and 9042 are open on both machines:
+Make sure ports 5016, 8045, 9092 and 9042 are open on all machines:
 - port 8045 is employed to expose the REST APIs 
 - port 5016 will be employed for cluster inter-node communication 
-- port 9092 is employed for interacting with the data strean server
+- port 9092 is employed for interacting with the data stream server
 - port 9045 is employed for interacting with the database
 
-**The engine instances on the two machines must have the same name, source language, target language and models.** As a consequence you may execute the engine training on a single node:
+**The engine instances on the two machines must have the same name, source language, target language and models.** You may execute the engine training on a single node:
 ```bash 
 ./mmt create <source_lang> <target_lang> <training_data_path> -e <your_engine_name>
 ```
-and then copy the resulting model folder (```ModernMT/engines/<your_engine_name>/models```) into all the other machines. This way, they all will use the same language model and translation model.
+and then copy the resulting model folder (```ModernMT/engines/<your_engine_name>/models```) into all the other machines.
 
-After the engines creation, you can start the engines and have them join the cluster.
-Engines can form clusters in two main styles: Leader-Followers and Peer-To-Peer.
+After the creating the engines, you can start them and have them join the cluster.
+
+Engines can form clusters in two main styles: Leader-Followers and Peer-to-Peer.
 
 
 ## Leader-Followers cluster
 
 In a Leader-Followers cluster, one node plays the role of the central Leader while all the others are Followers, joining it and using it as a reference.
 
-### Cluster Architecture
+### Leader-Followers Cluster Architecture
 
-The MMT Leader, in additon to its engine, hosts the central data stream and the database that all Followers interact with. More in detail:
-- nodes store new objects direcly in the Leader's database, so they are immediately visible to the entire cluster. 
-- nodes write contributions (e.g. TMX files) directly in the Leader's data stream, so all the other nodes will receive them as well.
+The MMT Leader, in additon to its engine, hosts the central data stream and the database that all nodes interact with. More in detail:
+- all nodes store new objects direcly in the Leader's database, so they are immediately visible to the entire cluster. 
+- all nodes write contributions (e.g. TMX files) directly in the Leader's data stream, so all each node in the cluster will receive them as well.
 
 When initially connecting to the Leader, a new Follower reads all the messages in the data stream. 
 As a consequence, as long as its initial configuration is compatible to the Leader's initial configuration, the new Follower will be updated to the cluster current state.
@@ -50,44 +49,43 @@ Since the default configuration includes launching embedded data stream and data
 ./mmt start -e <your_engine_name>
 ```
 
-Wait till the Leader is running, then login into your Follower machine and run the start command specifying the Leader's IP address.
+Wait till the Leader is running, then login into your Followers machines and run the start command specifying the Leader's IP address.
 ```bash 
 ./mmt start --join-leader <leader_IP_address>
 ```
+
 **Congratulations! You have now set up your MMT cluster!**
 
-You can now query the [REST APIs](https://github.com/ModernMT/MMT/wiki/API-Documentation) on both machines, check that they answer correctly and that all updates are propagated to both of them.
+You can now query the [REST APIs](https://github.com/ModernMT/MMT/wiki/API-Documentation) on all your machines, check that they answer correctly and that all updates are propagated to both of them.
 ```bash
-curl "http://31.41.59.1:8045/translate?q=world&context=computer" | python -mjson.tool
-curl "http://localhost:8045/translate?q=world&context=computer" | python -mjson.tool
+curl "http://<your_leader_IP>:8045/translate?q=world&context=computer" | python -mjson.tool
+curl "http://<your_follower_IP>:8045/translate?q=world&context=computer" | python -mjson.tool
 ```
-
-You can also create more Followers and add them to the cluster joining them to the Leader as already described.
   
 &nbsp;  
    
-## MMT Peer-To-Peer cluster
+## MMT Peer-to-Peer cluster
   
-In a Peer-To-Peer cluster all nodes to have the same roles and responsibilities.   
+In a Peer-to-Peer cluster all nodes to have the same roles and responsibilities.   
   
-### Peer-To-Peer cluster architecture
+### Peer-to-Peer cluster architecture
 
 It is possible to run both the cluster data stream and the database on separate machines that do not host any engines and do not belong directly to the MMT cluster.
-All nodes interact with the remote data stream and database. To join the cluster, a node just need to contact *any cluster member* as an access-point. 
+All nodes interact with the remote data stream and database. To join the cluster, a node just needS to contact *any cluster member* as an access-point. 
 
 This way, since there is no Leader, the cluster has no single-points-of-failure. 
 Furthermore, the data stream and database host may hide replication and load balancing techniques, improving the cluster fault-tolerance.
 
 It is even possible to make separate MMT clusters use the same database and data stream processes (employing, of course, different instances and channels).
 
-As in the Leaders-Follwer architecture, when initially connecting to the data stream, a new node will read all the messages in the data stream, thus updating to the cluster current state.
+As in the Leader-FollOwerS architecture, when initially connecting to the data stream a new node readS all the messages in the data stream, thus updating to the cluster current state.
   
 <img src="https://cloud.githubusercontent.com/assets/6909990/25183772/d2cb7c6e-2518-11e7-9469-fcb9209af89d.png" width="450">
 
 
-### Start a Peer-To-Peer cluster
+### Start a Peer-to-Peer cluster
 
-To start a Peer-To-Peer clusters, you need to update the nodes engine.xconf configuration file specifying the host and ports of the database and datastream, and of the cluster members to join:
+To start a Peer-to-Peer cluster you need to change the nodes engine.xconf configuration file specifying the IP address and ports of the database host, of the datastream host, and of the cluster members to use as access-points:
 
 ```xml
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
@@ -105,18 +103,15 @@ To start a Peer-To-Peer clusters, you need to update the nodes engine.xconf conf
     <db host="<database_host>" port="<database_port>" />
 </node>
 ```
-      
-&nbsp;   
-
 Please note that when the first node of the cluster is started there are no members to join. therefore that node does not need the <join> property.
-
+  
 You can now start all the nodes with the basic command:
 ```bash 
 ./mmt start -e <your_engine_name>
 ```
 **Congratulations! You have now set up your MMT cluster!**
 
-You can find more information on the [advanced configurations wiki page](https://github.com/ModernMT/MMT/wiki/Advanced-Configurations), and in particular in the [Peer-To-Peer cluster example](https://github.com/ModernMT/MMT/wiki/Advanced-Configurations#example-3-peer-to-peer-cluster).
+You can find more information on the [advanced configurations wiki page](https://github.com/ModernMT/MMT/wiki/Advanced-Configurations), and in particular in the [Peer-to-Peer cluster example](https://github.com/ModernMT/MMT/wiki/Advanced-Configurations#example-3-peer-to-peer-cluster).
   
 &nbsp;  
   
