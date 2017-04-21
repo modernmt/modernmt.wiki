@@ -15,7 +15,7 @@ Make sure ports 5016, 8045, 9092 and 9042 are open on all machines:
 - port 9092 is employed for interacting with the data stream server
 - port 9045 is employed for interacting with the database
 
-**The engine instances on the two machines must have the same name, source language, target language and models.** You may execute the engine training on a single node:
+**The engine instances must have the same name, source language, target language and models.** You may execute the engine training on a single node:
 ```bash 
 ./mmt create <source_lang> <target_lang> <training_data_path> -e <your_engine_name>
 ```
