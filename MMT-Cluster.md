@@ -32,7 +32,7 @@ In a Leader-Followers cluster, one node plays the role of the central Leader whi
 
 ### Leader-Followers Cluster Architecture
 
-The MMT Leader, in additon to its engine, hosts the central data stream and the database that all nodes interact with. More in detail:
+The MMT Leader, in additon to its engine, embeds the central data stream and the database that all nodes interact with. More in detail:
 - all nodes store new objects direcly in the Leader's database, so they are immediately visible to the entire cluster. 
 - all nodes write contributions (e.g. TMX files) directly in the Leader's data stream, so all each node in the cluster will receive them as well.
 
@@ -49,7 +49,7 @@ Since the default configuration includes launching embedded data stream and data
 ./mmt start -e <your_engine_name>
 ```
 
-Wait till the Leader is running, then login into your Followers machines and run the start command specifying the Leader's IP address.
+Wait until the Leader is running, then login into your Followers machines and run the start command specifying the Leader's IP address.
 ```bash 
 ./mmt start --join-leader <leader_IP_address>
 ```
@@ -71,14 +71,14 @@ In a Peer-to-Peer cluster all nodes to have the same roles and responsibilities.
 ### Peer-to-Peer cluster architecture
 
 It is possible to run both the cluster data stream and the database on separate machines that do not host any engines and do not belong directly to the MMT cluster.
-All nodes interact with the remote data stream and database. To join the cluster, a node just needS to contact *any cluster member* as an access-point. 
+All nodes interact with the remote data stream and database. To join the cluster, a node just needs to contact *any cluster member* as an entry point. 
 
 This way, since there is no Leader, the cluster has no single-points-of-failure. 
 Furthermore, the data stream and database host may hide replication and load balancing techniques, improving the cluster fault-tolerance.
 
 It is even possible to make separate MMT clusters use the same database and data stream processes (employing, of course, different instances and channels).
 
-As in the Leader-Followers architecture, when initially connecting to the data stream a new node readS all the messages in the data stream, thus updating to the cluster current state.
+As in the Leader-Followers architecture, when initially connecting to the data stream a new node reads all the messages in the data stream, thus updating to the cluster current state.
   
 <img src="https://cloud.githubusercontent.com/assets/6909990/25183772/d2cb7c6e-2518-11e7-9469-fcb9209af89d.png" width="450">
 
@@ -99,11 +99,12 @@ To start a Peer-to-Peer cluster you need to change the nodes engine.xconf config
               ...
          </join> 
     </network>
-    <datastream host="<data_stream_host>" port="<data_stream_port>" />
-    <db host="<database_host>" port="<database_port>" />
+    <datastream embedded="false" host="<data_stream_host>" port="<data_stream_port>" name="<your_data_stream_name> />
+    <db embedded="false host="<database_host>" port="<database_port>" name="<your_database_name> />
 </node>
 ```
 Please note that when the first node of the cluster is started there are no members to join. therefore that node does not need the <join> property.
+Also, since the datastream and database are not embedded in any engine it is necessary to specify their names as shown in the XML example.
   
 You can now start all the nodes with the basic command:
 ```bash 
