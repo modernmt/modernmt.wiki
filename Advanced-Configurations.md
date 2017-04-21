@@ -459,7 +459,7 @@ For sake of simplicity let's say that all nodes use default ports and names, and
   
 &nbsp;   
       
-Note that in this case **the database and datastream, that are embedded in the Leader node, use the (default) embedded="true" configuration in the Followers too.**. 
+**Note that the database and datastream, that are embedded in the Leader node, are considered embedded by the Followers too (and since the default "embedded" value is "true" it is not necessary to add that attribute).**
     
     
 As an alternative to the previous configuration, Followers can keep the default engine.xconf configuration and be started with the -join--leader options set to the Leader host:
