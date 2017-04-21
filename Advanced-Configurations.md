@@ -31,8 +31,8 @@ Here is an example of a configured file:
               <member host="16.51.99.2" port="5015" />
          </join> 
     </network>
-    <datastream type ="standalone" host="16.51.99.2"/>
-    <db type="standalone" host="16.51.99.2" />
+    <datastream embedded="false" host="16.51.99.2"/>
+    <db embedded="false" host="16.51.99.2" />
 </node>
 ```
 
@@ -92,7 +92,7 @@ Here is an example of a fully configured "engine" XML element:
 </table>
 
 **The engine attributes are auto-generated at the engine creation and they should not be altered in any way**.
-It is possible to add XML elements to the "engine" XML element to configure certain specific components:
+It is possible to add XML elements under "engine" to configure certain specific components:
 
 ## Decoder
 
@@ -132,7 +132,7 @@ Valid decoder attributes include:
      
 # Network Configuration
 
-To define the network behaviour of the engine, add a **"network" XML element, child to the "node" XML element**.
+To define the network behaviour of the engine, add a **"network" XML element under "node"**.
 
 Here is an example of a fully configured "network" element.
 ```xml
@@ -176,7 +176,7 @@ The attributes in the "**network**" node can be used to specify the general netw
 &nbsp;     
  
 
-More specific network settings, such as the REST APIs and the cluster joining configurations, require the definition of specific XML elements under "network".
+More specific network settings, such as the REST APIs and the cluster joining configurations, require the definition of specific XML elements under "network":
 &nbsp;      
    
   
@@ -240,7 +240,7 @@ Each "**member**" element requires two attributes:
       </tr>  
       <tr>
         <td valign="top"><b>port</b></td>
-        <td>the cluster communications port</td>
+        <td>the cluster communication port</td>
         <td> -- </td>
         <td> -- </td>
      </tr>
@@ -257,7 +257,7 @@ Here is an example of a fully configured "datastream" element:
 ```xml
 <node>
    ...
-   <datastream enable="true" type ="standalone" host="31.41.59.1" port="9999"/>
+   <datastream enable="true" embedded="false" host="31.41.59.1" port="9999"/>
    ...
 </node>
 ```
@@ -273,7 +273,7 @@ Valid "**datastream**" attributes are:
   </tr>          
   <tr>
     <td valign="top"><b>enabled</b></td>
-    <td>it defines wether this engine should use a data stream</td>
+    <td>it defines whether this engine should use a data stream</td>
     <td>  
       <ul>
         <li><i>true</i>: the engine launches or connects to a data stream</li>
@@ -282,15 +282,16 @@ Valid "**datastream**" attributes are:
     <td> <i>true</i>
   </tr>
   <tr>
-    <td valign="top"><b>type</b></td>
-    <td>the relationship between the data stream server and this engine</td>
+    <td valign="top"><b>embedded</b></td>
+    <td>it defines whether the data stream belongs to an MMT engine or is a separate process</td>
     <td> 
       <ul>
-        <li><i>embedded</i>: if <i>host</i> is localhost the engine will launch its own data stream server</li>
-        <li><i>standalone</i>: the engine will connect to a running (local or remote) data stream server</li>
+        <li><i>true</i>: the data stream server is embedded in an engine. 
+                         If host is <i>localhost<i>, this engine will launch the data stream itself </li>
+        <li><i>false</i>: this engine will connect to a running, separate data stream server</li>
       </ul>
     </td> 
-    <td><i>embedded</i></td>
+    <td><i>true</i></td>
   </tr>
   <tr>
     <td valign="top"><b>host</b></td>
@@ -304,6 +305,17 @@ Valid "**datastream**" attributes are:
     <td> -- </td> 
     <td><i>9092</i></td>
   </tr>
+  <tr>
+    <td valign="top"><b>name</b></td>
+    <td> the name of the data stream this engine should interact with</td>
+    <td> -- </td> 
+    <td> 
+      <ul>
+        <li><i>''</i> if <i>embedded</i> is true;</li>
+        <li><b>the data stream name is compulsory if <i>embedded</i> is <i>false</i></b></li>
+       </ul>
+    </td>
+  </tr>
 </table>  
 &nbsp;     
           
@@ -316,7 +328,7 @@ Here is an example of a fully configured "db" element:
 ```xml
 <node>
    ...
-   <db enable="true" type ="standalone" host="31.41.59.1" port="9444"/>
+   <db enable="true" embedded="false" host="31.41.59.1" port="9444"/>
    ...
 </node>
 ```
@@ -331,28 +343,19 @@ Valid "**db**" attributes are:
        <th>Default Value</th>
     </tr>
     <tr>
-       <td valign="top"><b>enabled</b></td>
-       <td>it defines wether this engine should use a database</td>
-       <td>  
-          <ul>
-             <li><i>true</i>: the engine launches or connects to a database instance</li>
-             <li><i>false</i>: the engine does not use any database</li>
-          </ul>
-       </td>
-       <td><i>true</i></td>
+      <td valign="top"><b>embedded</b></td>
+      <td>it defines whether the database belongs to an MMT engine or is a separate process</td>
+      <td> 
+        <ul>
+          <li><i>true</i>: the database is embedded in an engine. 
+                         If host is <i>localhost<i>, this engine will launch the database itself </li>
+          <li><i>false</i>: this engine will connect to a running, separate database server</li>
+        </ul>
+      </td> 
+      <td><i>true</i></td>
     </tr>
     <tr>
-       <td valign="top"><b>type</b></td>
-       <td>the kind of relationship between the database server and this engine</td>
-       <td> 
-          <ul>
-             <li><i>embedded</i>: if <i>host</i> is localhost the engine will launch its own database server</li>
-             <li><i>standalone</i>: the engine will connect to a running (local or remote) database server</li>
-          </ul>
-       </td> 
-       <td><i>embedded</i></td>
-     </tr>
-     <tr>
+    <tr>
        <td valign="top"><b>host</b></td>
        <td>the database host IP address or hostname</td>
        <td> -- </td> 
@@ -370,8 +373,8 @@ Valid "**db**" attributes are:
        <td> -- </td> 
        <td> 
          <ul>
-           <li><i>'default'</i> if type is <i>embedded</i> </li>
-           <li><i>&lt;engine&gt;_&lt;src_lng&gt;_&lt;trg_lng&gt;</i> if type is <i>standalone</i></li>
+           <li><i>'default'</i> if <i>embedded</i> is true;</li>
+           <li><b> the database name is compulsory if <i>embedded</i> is <i>false</i></b></li>
          </ul>
        </td>
      </tr>
@@ -383,7 +386,7 @@ Valid "**db**" attributes are:
    
 # Interesting Examples
 
-Here are some examples of how engine.xconf files cah be used to configure nodes for various scenarios.
+Here are some examples of how engine.xconf files can be used to configure nodes for various scenarios.
   
 &nbsp;     
   
@@ -403,23 +406,22 @@ This is a sample configuration for an MMT engine named 'default' working alone a
     
 &nbsp;   
       
-This is the simplest configuration for an MMT node, and it is implemented by the default auto-generated engine.xconf file. This setup is the ideal one for working on home computers.  
 
-As an alternative, you may want your MMT engine to use already launched suitable database and data stream instances running on your machine.  
-You can set the database and datastream types as "standalone" (in opposition to the default "embedded" type) and you can also specify their ports, that may be different from the default ones: 
+As an alternative, you may want your MMT engine to use already launched database and data stream instances running on your machine.  
+You can set the database and datastream as **not embedded** and you can also specify their ports, that may be different from the default ones: 
 
 ```xml
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <engine source-language="<your_src_lang>" target-language="<your_trg_lang>"/>
-    <datastream type="standalone" port="<your_data_stream_port>" />
-    <db type="standalone" port="<your_db_port>" />
+    <datastream embedded="false" port="<your_data_stream_port>" />
+    <db embedded="false" port="<your_db_port>" />
 </node>
 ```
 
 That's it!
-Of course, if a service is running in standalone mode, it will not be stopped by the `./mmt stop` command.
+Of course, if a service is running as not embedded, it will not be stopped by the `./mmt stop` command.
   
 &nbsp;     
     
@@ -430,11 +432,11 @@ In an MMT cluster with a Leader-Followers style:
  - the Leader is a node that hosts, in addition to an engine, both the database process and the data stream process.
  - the Followers join the cluster using any of its members as an entry point, and connect directly to the Leader's database and data stream.
 
-This configuration is the correct one for Followers .
-
-The Leader may be configured as shown in [Example 1](#example-1-single-node), and it should be started as first in order to make sure the Database and data stream processes are running when the Followers try to connect.
-
+Using an MMT cluster lets nodes propagate translation knowledge and jobs, leading to better scalability and fault-tolerance. Separate engine instances should run on different machines.
   
+  
+The Leader may be configured as shown in [Example 1](#example-1-single-node), and it should be started as first in order to make sure the Database and data stream processes are running when the Followers try to connect.
+     
 The Followers, on the contrary, require a slightly different configuration.
 For sake of simplicity let's say that all nodes use default ports and names, and that Followers will use as an entry point the Leader (this it's not compulsory: they may use any node that already is a cluster member):
 
@@ -457,7 +459,8 @@ For sake of simplicity let's say that all nodes use default ports and names, and
   
 &nbsp;   
       
-Note that Follower nodes **do not need to know whether the database and the datastream are embedded or standalone to the Leader**. Database and data stream types can therefore be omitted in the configuration.
+Note that in this case **the database and datastream, that are embedded in the Leader node, use the (default) embedded="true" configuration in the Followers too.**. 
+    
     
 As an alternative to the previous configuration, Followers can keep the default engine.xconf configuration and be started with the -join--leader options set to the Leader host:
 ```./mmt start -join--leader 31.41.59.3```
@@ -485,8 +488,8 @@ Here is the configuration of any node but the first:
               <member host="31.41.59.1" port="5016" />
          </join> 
     </network>
-    <datastream host="27.18.28.2" />
-    <db host="27.18.28.1" />
+    <datastream embedded="false" host="27.18.28.2" name="<your_data_stream_name>"/>
+    <db embedded="false" host="27.18.28.1" name="<your_database_name>"/>
 </node>
 ```
    
@@ -494,5 +497,5 @@ Here is the configuration of any node but the first:
    
 &nbsp;   
    
-Note that, as in [Example 2](#example-2-leader-followers-cluster), the nodes do not need to specify the datastream and db type.
+**Note that, in opposition to the [Example 2](#example-2-leader-followers-cluster), the datastream and database are now specified as not embedded. It is thus necessary to set their names too.**
 
