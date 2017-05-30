@@ -86,14 +86,12 @@ It is ready to undergo ```./mmt create``` and ```mmt start``` commands.
 ## Upgrading 15.0.0 or older engines   
 15.0.0 engines or older are not compatible with MMT software 1.0.1 and can not be updated.
   
-  &nbsp  
+  &nbsp;  
    
-
 # MMT engine backup
 To backup your old MMT engines before removing your old MMT software, just copy the *engines* folder from your old MMT home to another path in your filesystem.
   
-  &nbsp  
+  &nbsp; 
    
 # Uninstall your old MMT software
 To uninstall your old MMT software, along with all your old MMT engines, just delete your old MMT home from your filesystem. 
-
