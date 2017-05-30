@@ -1,0 +1,94 @@
+Upgrading MMT means to update your MMT software to a new released version.
+After updating your software, if you want to keep working with your already existing MMT engines, created and trained with an older MMT version, it might be necessary to upgrade them too to the new release.
+Please note that some old MMT engines might not be compatible with new MMT software.
+Before upgrading your MMT software, please check the [engines compatibility paragraph](https://github.com/ModernMT/MMT/wiki/upgrading-mmt#compatibility).   
+   
+# Compatibility
+
+The latest MMT software version is 1.0.1.
+   
+- **1.0.0 engines are directly compatible with MMT 1.0.1**: they do not require any update after upgrading the MMT software.
+- **15.0.1 engines can be ported to MMT 1.0.1**: execute ModernMT/extras/compatibility/model-port script on the engines you want to update, after upgrading your MMT software; 
+- **15.0.0 or older engines** are not compatible with MMT 1.0.1 and cannot be updated.
+
+
+# Upgrading MMT software
+  
+The **safest path** to update your MMT software to a new release is to install the new version from scratch.  
+Please note that **this will not erase your old MMT software**.  
+ 
+## Upgrading MMT from binaries 
+  
+If you want to install your new MMT software version from binaries you can download it from [the releases page](https://github.com/ModernMT/MMT/releases) and then extract its files:
+  
+```
+tar xvfz mmt-<version-number>.tar.gz
+cd mmt
+```
+  
+For more information, you can check the ["install from binaries" section in the install page](https://github.com/ModernMT/MMT/blob/master/INSTALL.md#option-2---install-binaries-on-your-server).
+
+
+*In case you encounter issues with the upgrade from binaries, you may try to [upgrade from source](https://github.com/ModernMT/MMT/wiki/upgrading-mmt#upgraging-mmt-from-source)*
+  
+  
+
+## Upgrading MMT from source
+If you want to install your new MMT software version from sources, you can clone the repository and initialize its submodules:  
+```
+git clone https://github.com/ModernMT/MMT.git ModernMT
+cd ModernMT
+git submodule init
+git submodule update
+```
+  
+After that, download and compile MMT submodules:
+```
+cd vendor
+./compile
+cd ..
+```
+  
+Finally build your MMT distribution:  
+```
+cd src
+mvn clean install
+cd ..
+```
+
+For more information, you can check the ["install from source" section in the install page](https://github.com/ModernMT/MMT/blob/master/INSTALL.md#option-3---install-sources-on-your-server).
+
+
+# Upgrading MMT Engines
+
+The MMT engine upgrade process depends on your engine previous MMT version, and on how it is compatible with the current MMT software version.
+
+## Upgrading 1.0.0 engines   
+**1.0.0 engines are directly compatible with MMT 1.0.1**: they do not require any update after upgrading the MMT software.
+
+## Upgrading 15.0.1 engines   
+15.0.1 engines are not directly compatible with MMT 1.0.1 but can be ported to this version.
+
+To perform the porting, after upgrading the MMT software just execute the script ***
+*<new_mmt_version_home>/extras/compatibility/model-port* on the engines you want to update:
+
+```
+<new_mmt_version_home>/extras/compatibility/model-port 
+                                             -e <engine_name> 
+                                             --old-mmt-home <your_old_mmt_home> 
+                                             --new_mmt_home <your_new_mmt_home>
+```
+
+You should now find your upgraded engine in the new MMT home under the *engines* folder.
+It is ready to undergo ```./mmt create``` and ```mmt start``` commands.
+
+  
+## Upgrading 15.0.0 or older engines   
+15.0.0 engines or older are not compatible with MMT software 1.0.1 and can not be updated.
+
+## MMT engine backup
+To backup your old MMT engines before removing your old MMT software, just copy the *engines* folder from your old MMT home to another path in your filesystem.
+
+# Uninstall your old MMT software
+To uninstall your old MMT software, along with all your old MMT engines, just delete your old MMT home from your filesystem. 
+
