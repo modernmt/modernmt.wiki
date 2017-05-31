@@ -83,7 +83,7 @@ You should now find your upgraded engine in the new MMT home under the *engines*
 It is ready to undergo ```./mmt create``` and ```mmt start``` commands.
 
   
-## Upgrading 15.0.0 or older engines   
+## Porting 15.0.0 or older engines   
 15.0.0 engines or older are not compatible with MMT software 1.0.1 and can not be updated.
   
 &nbsp;  
