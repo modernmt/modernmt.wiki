@@ -60,7 +60,7 @@ For more information, you can check the [install from source](https://github.com
   
 &nbsp;  
   
-# Porting old MMT Engines to a new MMT version
+# Porting old engines to a new MMT version
 
 The MMT engine porting process depends on the version your MMT engines were originally created and trained. 
 
