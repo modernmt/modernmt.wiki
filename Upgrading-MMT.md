@@ -10,7 +10,7 @@ The latest MMT software version is 1.0.2.
    
 - **1.0 and 1.0.1 engines are directly compatible with the latest MMT version**: they do not require any update after upgrading the MMT software.
 - **15.0.1 engines can be ported to the latest MMT version**: execute ModernMT/extras/compatibility/model-port script on the engines you want to update, after upgrading your MMT software; 
-- **15.0.0 or older engines** are not compatible with MMT 1.0.1 and cannot be updated.
+- **15.0.0 or older engines** are not compatible with the latest MMT version and cannot be updated.
   
 &nbsp;  
   
