@@ -26,3 +26,13 @@ $ ./mmt start -e engine1
 # ...and engine2 will use different values
 $ ./mmt start -e engine2 -p 8046 --cluster-port 5017 --datastream-port 9093 --db-port 9043
 ```
+  
+  
+### Q: I notice my engine is slower right after the startup, is there something I can do?
+A: Yes, you can perform a warm-up before starting your engine.  
+After your engine has been created, please run this command from your MMT root folder:
+```bash
+find engines/<your_engine_name>/models/ -type f -exec dd if={} of=/dev/null bs=1024000 \;
+```
+This will fill your OS RAM buffer with all the models for your engine.  
+This way your models will be accessed faster, boosting your performances since the very beginning of the engine runtime.
