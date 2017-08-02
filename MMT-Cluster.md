@@ -51,7 +51,7 @@ Since the default configuration includes launching embedded data stream and data
 
 Wait until the Leader is running, then login into your Followers machines and run the start command specifying the Leader's IP address.
 ```bash 
-./mmt start --join-leader <leader_IP_address>
+./mmt start --join-leader <leader_IP_address> -e <your_engine_name>
 ```
 
 **Congratulations! You have now set up your MMT cluster!**
