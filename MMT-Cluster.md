@@ -80,9 +80,9 @@ It is even possible to make separate MMT clusters use the same database and data
 
 As in the Leader-Followers architecture, when initially connecting to the data stream a new node reads all the messages in the data stream, thus updating to the cluster current state.
   
-<img src="https://cloud.githubusercontent.com/assets/6909990/25183772/d2cb7c6e-2518-11e7-9469-fcb9209af89d.png" width="450">
+<img src="https://user-images.githubusercontent.com/6909990/28910648-0adf2ff2-782e-11e7-9203-014d4d0113b3.png" width="450">
 
-
+  
 ### Start a Peer-to-Peer cluster
 
 To start a Peer-to-Peer cluster you need to change the nodes engine.xconf configuration file specifying the IP address and ports of the database host, of the datastream host, and of the cluster members to use as access-points:
