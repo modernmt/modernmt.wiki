@@ -8,6 +8,7 @@ ModernMT comes with built in REST API that allows the user to control every sing
 ### Domain
 * [[<code>POST /domains</code>|api-create-domain]] - Create a new empty domain
 * [[<code>GET /domains/:id</code>|api-get-domain]] - Get a domain's metadata given its id
+* [[<code>PUT /domains/:id</code>|api-update-domain]] - Update a domain's metadata given its id
 * [[<code>PUT /domains/:id/corpus</code>|api-add-to-domain]] - Add parallel text to domain corpus
 * [[<code>DELETE /domains/:id</code>|api-delete-domain]] - Remove a domain from the system
 * [[<code>GET /domains</code>|api-list-all-domains]] - List all domains in the system
