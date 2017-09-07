@@ -64,8 +64,8 @@ For more information, you can check the [install from source](https://github.com
 
 The MMT engine porting process depends on the version your MMT engines were originally created and trained. 
 
-## Porting 1.0 and 1.0.1 engines
-1.0 and 1.0.1 engines are directly compatible the latest MMT version: they do not require any update after upgrading the MMT software.
+## Porting 1.0.* engines
+1.0, 1.0.1 and 1.0.2 engines are directly compatible the latest MMT version: they do not require any update after upgrading the MMT software.
 
 ## Porting 15.0.1 engines   
 15.0.1 engines are not directly compatible with the latest MMT release but can be ported to this version.
