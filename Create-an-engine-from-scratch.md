@@ -42,7 +42,7 @@ data/wmt10.fr
 
 If you need more data there is a good collection here:
 
-* Parallel data: [Opus Website](http://opus.lingfil.uu.se)
+* Parallel data: [Opus Website](http://opus.lingfil.uu.se) (moses format)
 * Monolingual data: [statmt.org](http://statmt.org/ngrams/)
 
 
