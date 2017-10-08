@@ -43,6 +43,7 @@ data/wmt10.fr
 If you need more data there is a good collection here:
 
 * Parallel data: [Opus Website](http://opus.lingfil.uu.se) (moses format)
+    * [Opus CLI](https://github.com/yonkornilov/opus-api)
 * Monolingual data: [statmt.org](http://statmt.org/ngrams/)
 
 
