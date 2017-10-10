@@ -1,6 +1,6 @@
 ## Quick Example
 
-### Adding a TMX file to an already existing domain
+### Adding a TMX file to an already existing memory
 
 ```bash
 
@@ -14,7 +14,7 @@ curl -X POST -H "Content-Type: multipart/form-data" \
     "data": {
         "begin": 0,
         "dataChannel": 0,
-        "domain": 2,
+        "memory": 2,
         "end": 2408,
         "id": "00000000-0000-0000-0000-000000000001",
         "progress": 0.0,
@@ -38,7 +38,7 @@ curl -X POST http://localhost:8045/memories/2/corpus \
     "data": {
         "begin": 0,
         "dataChannel": 1,
-        "domain": 2,
+        "memory": 2,
         "end": 0,
         "id": "80000001-0000-0002-0000-000000000000",
         "progress": 0.0,
