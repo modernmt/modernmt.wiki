@@ -16,7 +16,7 @@
   * [[<code>POST /memories/:id/corpus</code>|api-add-to-memory]]
   * [[<code>DELETE /memories/:id</code>|api-delete-memory]]
   * [[<code>GET /memories</code>|api-list-all-memories]]
-  * [[<code>GET /domains/imports/:id</code>|api-get-import-job]]
+  * [[<code>GET /memories/imports/:id</code>|api-get-import-job]]
   * [[<code>GET /tags-projection</code>|api-project-tags]]
   * [[<code>GET /_build</code>|api-get-server-build]]
   * [[<code>GET /_stat</code>|api-get-server-statistics]]
