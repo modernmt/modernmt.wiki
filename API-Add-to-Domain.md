@@ -1,3 +1,7 @@
+***
+**DEPRECATED:** please notice that this API has been deprecated starting from MMT v2.0. Documentation of the new API will be available shortly.
+***
+
 ## Quick Example
 
 ### Adding a TMX file to an already existing domain
