@@ -2,7 +2,7 @@
 
 The easy way to increase the quality is to add more in-domain data.
 
-MMT uses standard sentence aligned corpora, optionally divided into files by domain. 
+MMT uses standard sentence aligned corpora, optionally divided into files representing memories. 
 
 Example:
 ```
@@ -16,10 +16,10 @@ data/wmt10.fr
 
 In general:
 ```
-domain-id.(2 letters iso lang code|5 letters RFC3066)
+memory-name.(2 letters iso lang code|5 letters RFC3066)
 ```
 
-Note: domain-id must be [a-zA-Z0-9] only, without spaces.
+Note: memory-name must be [a-zA-Z0-9] only, without spaces.
 
 ## Add monolingual data
 
