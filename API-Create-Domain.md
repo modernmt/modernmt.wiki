@@ -23,7 +23,7 @@ http://localhost:8045/domains
 <tr>
   <td valign="top"><b>name</b></td>
   <td>The memory name.
-      <br><br>Example: <i>MyDomain</i></td>
+      <br><br>Example: <i>NewMemory</i></td>
 </tr>
 </table>
 
