@@ -13,7 +13,7 @@
   * [[<code>GET /context-vector</code>|api-get-context-vector]]
   * [[<code>POST /memories</code>|api-create-memory]]
   * [[<code>GET /memories/:id</code>|api-get-memory]]
-  * [[<code>POST /domains/:id/corpus</code>|api-add-to-memory]]
+  * [[<code>POST /memories/:id/corpus</code>|api-add-to-memory]]
   * [[<code>DELETE /domains/:id</code>|api-delete-domain]]
   * [[<code>GET /domains</code>|api-list-all-domains]]
   * [[<code>GET /domains/imports/:id</code>|api-get-import-job]]
