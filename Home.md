@@ -15,13 +15,13 @@ If you want to quickly install and run MMT, follow the steps in our [Readme](htt
 Once tested the system with an example engine, we suggest to read our [API Documentation](https://github.com/ModernMT/MMT/wiki/API-Documentation), you will find all the details about ModernMT REST API, fundamental if you want to start using MMT in your own translation process.
 
 # Translation process in ModernMT
-Translation process in MMT is quite different from common, non-adapting Machine Translation technologies. The models you can create with this tool do not merge all the parallel data into a single indistinguishable heap; separate containers for each data source are created instead. We call them **domains**.
+Translation process in MMT is quite different from common, non-adapting Machine Translation technologies. The models you can create with this tool do not merge all the parallel data into a single indistinguishable heap; separate containers for each data source are created instead. We call them **memories**.
 
-## Domain
-A **domain** is a container of thematic parallel text; good examples of domains could be *Europarl*, a customer Translation Memory or even the content of a multilingual website. In short, there is no strict definition of what a **domain** must contains; it's up to the user that can *create* a domain, *append* a single contribution (source/translation pair) or *import* in batch all translation units coming from a TMX for example.
+## Memory
+A **memory** is a container of thematic parallel text; good examples of memories could be *Europarl*, a customer Translation Memory or even the content of a multilingual website. In short, there is no strict definition of what a **memory** must contains; it's up to the user that can *create* a memory, *append* a single contribution (source/translation pair) or *import* in batch all translation units coming from a TMX for example.
 
 ## Context Vector
-MMT is able to adapt the output of the same exact source text, changing the translation accordingly to a given **Context Vector**. This data structure holds a score for each one of the most relevant domains for a translation and this information is used during decoder to change the internal models probabilities.
+MMT is able to adapt the output of the same exact source text, changing the translation accordingly to a given **Context Vector**. This data structure holds a score for each one of the most relevant memories for a translation and this information is used during decoder to change the internal models probabilities.
 
 Calculating a Context Vector is indeed very simple, and it's done automatically by ModernMT when invoking the [Translate API](https://github.com/ModernMT/MMT/wiki/API-Documentation/#translate-text).
 You can specify a text, called `context`, that could better qualify the source sentence you want to translate: if, for example, you're about to translate a sentence from a document, you can use a bunch of lines that come right before the source sentence itself.
