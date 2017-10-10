@@ -1,10 +1,6 @@
-***
-**DEPRECATED:** please notice that this API has been deprecated starting from MMT v2.0. Documentation of the new API will be available shortly.
-***
-
 ## Quick example
 ```bash
-curl -X GET http://localhost:8045/domains/1 | python -mjson.tool
+curl -X GET http://localhost:8045/memories/1 | python -mjson.tool
 
 {
     "data": {
@@ -16,22 +12,22 @@ curl -X GET http://localhost:8045/domains/1 | python -mjson.tool
 ```
 
 ## Description
-This method returns a domain metadata.
+This method returns a memory metadata.
 
 ## Resource URL
-http://localhost:8045/domains/:id
+http://localhost:8045/memories/:id
 
 ## Parameters
-None. The id of the domain is specified directly in the URL.
+None. The id of the memory is specified directly in the URL.
 
 ## Response Fields
 <table>
 <tr>
   <td valign="top"><b>id</b></td>
-  <td>The id of the domain.</td>
+  <td>The id of the memory.</td>
 </tr>
 <tr>
   <td valign="top"><b>name</b></td>
-  <td>The name of the domain.</td>
+  <td>The name of the memory.</td>
 </tr>
 </table>
