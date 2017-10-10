@@ -11,7 +11,7 @@
 * [[API Documentation|api-documentation]]
   * [[<code>GET /translate</code>|api-translate]]
   * [[<code>GET /context-vector</code>|api-get-context-vector]]
-  * [[<code>POST /domains</code>|api-create-domain]]
+  * [[<code>POST /domains</code>|api-create-memory]]
   * [[<code>GET /domains/:id</code>|api-get-domain]]
   * [[<code>PUT /domains/:id/corpus</code>|api-add-to-domain]]
   * [[<code>DELETE /domains/:id</code>|api-delete-domain]]
