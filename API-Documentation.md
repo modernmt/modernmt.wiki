@@ -1,3 +1,7 @@
+***
+**DEPRECATED:** please notice that these APIs have been deprecated starting from MMT v2.0. Documentation of the new APIs will be available shortly.
+***
+
 ModernMT comes with built in REST API that allows the user to control every single feature of MMT via a simple and powerful interface.
 
 ## Methods
