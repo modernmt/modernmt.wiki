@@ -1,10 +1,7 @@
-***
-**DEPRECATED:** please notice that this API has been deprecated starting from MMT v2.0. Documentation of the new API will be available shortly.
-***
 
 ## Quick example
 ```bash
-curl -X GET http://localhost:8045/domains | python -mjson.tool
+curl -X GET http://localhost:8045/memories | python -mjson.tool
 
 {
     "data": [
@@ -17,10 +14,10 @@ curl -X GET http://localhost:8045/domains | python -mjson.tool
 ```
 
 ## Description
-This method returns all the domains in the system.
+This method returns all the memories in the system.
 
 ## Resource URL
-http://localhost:8045/domains
+http://localhost:8045/memories
 
 ## Parameters
 None
@@ -29,10 +26,10 @@ None
 <table>
 <tr>
   <td valign="top"><b>id</b></td>
-  <td>The id of the domain.</td>
+  <td>The id of the memory.</td>
 </tr>
 <tr>
   <td valign="top"><b>name</b></td>
-  <td>The name of the domain.</td>
+  <td>The name of the memory.</td>
 </tr>
 </table>
