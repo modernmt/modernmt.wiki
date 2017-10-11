@@ -1,7 +1,7 @@
 ## Quick example
 ```bash
 
-curl -X POST http://localhost:8045/memories -d "name"NewMemory" | python -mjson.tool
+curl -X POST http://localhost:8045/memories -d "name=NewMemory" | python -mjson.tool
 
 {
     "data": {
