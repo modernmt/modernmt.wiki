@@ -18,5 +18,4 @@
   * [[GET /memories|api-list-all-memories]]
   * [[GET /memories/imports/:id|api-get-import-job]]
   * [[GET /tags-projection|api-project-tags]]
-  * [[GET /_build|api-get-server-metadata]]
-  * [[GET /_stat|api-get-server-statistics]]
+  * [[GET /|api-get-server-metadata]]
