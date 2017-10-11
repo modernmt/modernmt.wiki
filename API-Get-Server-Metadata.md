@@ -56,6 +56,10 @@ None.
   <td>The current offset of this Node for every DataChannel.</td>
 </tr>
 <tr>
+  <td valign="top"><b>languages</b></td>
+  <td>The langauges supported by a node</td>
+</tr>
+<tr>
   <td valign="top"><b>status</b></td>
   <td>The node status. When a node is operating normally the status is <i>READY</i>.</td>
 </tr>
