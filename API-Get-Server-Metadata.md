@@ -52,7 +52,7 @@ None.
   <td>The version number of this build.</td>
 </tr>
 <tr>
-  <td valign="top"><b>channelsPositions</b></td>
+  <td valign="top"><b>channels</b></td>
   <td>The current offset of this Node for every DataChannel.</td>
 </tr>
 <tr>
