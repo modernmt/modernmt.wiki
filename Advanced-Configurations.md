@@ -98,7 +98,6 @@ Here is an example of a fully configured "engine" XML element:
 </table>
 
 **The engine attributes are auto-generated at the engine creation and they should not be altered in any way**.
-It is possible to add XML elements under "engine" to configure certain specific components:
 
 ## Decoder
 
