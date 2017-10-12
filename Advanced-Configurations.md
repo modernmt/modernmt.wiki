@@ -112,22 +112,18 @@ Valid decoder attributes include:
   </tr>
   <tr>
     <td valign="top"><b>enabled</b></td>
-    <td>It defines wether the engine should use a decoder or not</td>
-    <td> 
-      <ul>
-        <li><i>true</i>: launch and use a MOSES decoder</li>         
-        <li><i>false</i>: do not use any decoders </li>
-      </ul>
-    </td>
-    <td> <i>true</i> </td>
+    <td>It defines whether the engine should use a decoder or not</td>
+    <td><i>true</i> or <i>false</i></td>
+    <td><i>true</i></td>
   </tr>  
   <tr>
     <td valign="top"><b>threads</b></td>
     <td> number of threads that the decoder will use</td>
     <td> -- </td>
     <td> 
-       if there is only one core: <i>1</i>;</li><br>
-       if there are N cores: <i>2N/3</i>;</li>
+       <ul>
+       <li>if there is only one core: <i>1</i>;</li><br>
+       <li>if there are N cores: <i>2N/3</i>;</li>
        </ul>
     </td>
    </tr>
@@ -168,7 +164,7 @@ The attributes in the "**network**" node can be used to specify the general netw
     <td valign="top"><b>interface</b></td>
     <td>The IP address of the network interface to use for cluster communication</td>
     <td> -- </td>
-    <td>The IP address of first available network offered by the OS </td>
+    <td>The IP address of first available network offered by the OS</td>
   </tr>  
   <tr>
     <td valign="top"><b>port</b></td>
@@ -317,7 +313,7 @@ Valid "**datastream**" attributes are:
     <td> 
       <ul>
         <li><i>''</i> if <i>embedded</i> is true;</li>
-        <li><b>the data stream name is compulsory if <i>embedded</i> is <i>false</i></b></li>
+        <li><b>the data stream name is mandatory if <i>embedded</i> is <i>false</i></b></li>
        </ul>
     </td>
   </tr>
@@ -379,7 +375,7 @@ Valid "**db**" attributes are:
        <td> 
          <ul>
            <li><i>'default'</i> if <i>embedded</i> is true;</li>
-           <li><b> the database name is compulsory if <i>embedded</i> is <i>false</i></b></li>
+           <li><b> the database name is mandatory if <i>embedded</i> is <i>false</i></b></li>
          </ul>
        </td>
      </tr>
@@ -443,7 +439,7 @@ Using an MMT cluster lets nodes propagate translation knowledge and jobs, leadin
 The Leader may be configured as shown in [Example 1](#example-1-single-node), and it should be started as first in order to make sure the Database and data stream processes are running when the Followers try to connect.
      
 The Followers, on the contrary, require a slightly different configuration.
-For sake of simplicity let's say that all nodes use default ports and names, and that Followers will use as an entry point the Leader (this it's not compulsory: they may use any node that already is a cluster member):
+For sake of simplicity let's say that all nodes use default ports and names, and that Followers will use as an entry point the Leader (this it's not mandatory: they may use any node that already is a cluster member):
 
 ```xml
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
@@ -479,7 +475,7 @@ Moreover, the specified database and data stream hosts may hide replication and 
   
 As before, for sake of simplicity let's use default ports and names; moreover, let's consider node 31.41.59.1 as the first node to start and the one that everyone tries to join to.
   
-Note that when the first node is started there are no cluster members to join. As a consequence, the first node does not need any <join> nodes, and all the other nodes may use the first one as an entry point to the cluster (again, this is not compulsory: they may use any node that already is a cluster member).
+Note that when the first node is started there are no cluster members to join. As a consequence, the first node does not need any <join> nodes, and all the other nodes may use the first one as an entry point to the cluster (again, this is not mandatory: they may use any node that already is a cluster member).
 
 Here is the configuration of any node but the first:
 
