@@ -89,6 +89,12 @@ Here is an example of a fully configured "engine" XML element:
     <td> -- </td>
     <td> -- </td>
   </tr>           
+  <tr>
+    <td valign="top"><b>type</b></td>
+    <td> The engine type </td>
+    <td> <i>'neural'<i> or <i>'phrase-based'<i> </td>
+    <td> <i>'phrase-based'<i> </td>
+  </tr>           
 </table>
 
 **The engine attributes are auto-generated at the engine creation and they should not be altered in any way**.
