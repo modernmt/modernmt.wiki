@@ -11,7 +11,7 @@ The engine.xconf file is automatically generated during the engine creation and 
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <engine source-language="en" target-language="it" name="my_engine" />
+    <engine source-language="en" target-language="it" name="my_engine" type="phrase_based"/>
 </node>
 ```
 
@@ -22,7 +22,7 @@ Here is an example of a configured file:
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <engine source-language="en" target-language="it" name="my_engine">
+    <engine source-language="en" target-language="it" name="my_engine" type="phrase_based">
         <decoder threads="5" />
     </engine>
     <network>
@@ -57,7 +57,7 @@ Here is an example of a fully configured "engine" XML element:
 ```xml
   <node>
     ...
-    <engine source-language="en" target-language="it" name="my_engine">
+    <engine source-language="en" target-language="it" name="my_engine" type="phrase_based">
         <decoder enabled="true" threads="8" />
     </engine>
     ...
@@ -403,7 +403,7 @@ This is a sample configuration for an MMT engine named 'default' working alone a
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>"/>
+    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" type="<your_type"/>
 </node>
 ```
 
@@ -419,7 +419,7 @@ You can set the database and datastream as **not embedded** and you can also spe
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>"/>
+    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" type="<your_type"/>
     <datastream embedded="false" port="<your_data_stream_port>" />
     <db embedded="false" port="<your_db_port>" />
 </node>
@@ -449,7 +449,7 @@ For sake of simplicity let's say that all nodes use default ports and names, and
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" />
+    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" type="<your_type"/>
     <network>
          <join>
               <member host="31.41.59.3" port="5016" />
@@ -487,7 +487,7 @@ Here is the configuration of any node but the first:
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" />
+    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" type="<your_type"/>
     <network>
          <join>
               <member host="31.41.59.1" port="5016" />
