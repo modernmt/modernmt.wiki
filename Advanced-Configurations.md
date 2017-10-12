@@ -53,7 +53,7 @@ Please note that, if you launch again the `./mmt create` command for a certain e
 
 The general features of the engine are described in the **auto-generated "engine" XML element, child to the "node" XML element**.
 
-Here is an example of a fully configured "engine" XML element:
+Here is an example of a fully configured "engine" XML element for a phrase based engine:
 ```xml
   <node>
     ...
@@ -62,7 +62,19 @@ Here is an example of a fully configured "engine" XML element:
     </engine>
     ...
   </node>
-```
+```  
+
+And here is an example of a fully configured "engine" XML element for a neural engine:
+```xml
+  <node>
+    ...
+    <engine source-language="en" target-language="it" name="my_engine" type="neural">
+        <decoder enabled="true" gpus="1,3,5" />
+    </engine>
+    ...
+  </node>
+```  
+
 
 <table>
   <tr>
@@ -79,7 +91,10 @@ Here is an example of a fully configured "engine" XML element:
   </tr>  
   <tr>
     <td valign="top"><b>source-language</b></td>
-    <td> The original language to translate from </td>
+    <td> 
+       The original language to translate from. <br>
+       <i>NOTE: this field must not be used if the <languages> child is present</i>
+    </td>
     <td> -- </td>
     <td> -- </td>
   </tr>      
@@ -97,11 +112,47 @@ Here is an example of a fully configured "engine" XML element:
   </tr>           
 </table>
 
-**The engine attributes are auto-generated at the engine creation and they should not be altered in any way**.
+**The `name` and `type` attributes are auto-generated at the engine creation and they should not be altered in any way**.
+&nbsp;      
+
+
+## Languages
+MMT engines are multilingual, meaning that a single engine can handle multiple (unidirectional) language pairs.
+If you want to enable multiple language pairs, you need to:
+- erase the default `source-language` and `target-language` attributes in your `<engine>` node;  
+- add a new `<languages>` child to your your `<engine>` node;  
+- add to `<languages>` as many `<pair>` nodes as the language pairs you want to enable, and set their `source` and `target` attributes to the corresponding language tags.
+
+
+### Pair
+Each `<pair>` child under the `<languages>` node of `<engine>` represents a language pair that must be enabled for this engine. Valid pair attributes include: 
+Valid decoder attributes include:
+  <table>
+  <tr>
+    <th>Attribute name</th>
+    <th>Description</th>
+    <th>Valid Values</th>
+    <th>Default value</th>
+  </tr>
+  <tr>
+    <td valign="top"><b>source</b></td>
+    <td>The language tag of the source language of this pair</td>
+    <td> -- </td>
+    <td> -- </td>
+  </tr>  
+  <tr>
+    <td valign="top"><b>target</b></td>
+    <td>The language tag of the target language of this pair</td>
+    <td> -- </td>
+    <td> -- </td>
+  </tr>  
+  </table>
+&nbsp;      
+
 
 ## Decoder
 
-Adding a "decoder" element it is possible to set the features of the translation decoder to use. 
+Adding a "decoder" element allows to set the features of the translation decoder to use. 
 Valid decoder attributes include:
   <table>
   <tr>
@@ -118,13 +169,23 @@ Valid decoder attributes include:
   </tr>  
   <tr>
     <td valign="top"><b>threads</b></td>
-    <td> number of threads that the decoder will use</td>
+    <td>
+      The number of threads that the phrase-based decoder will use.<br>
+      <i>NOTE: This attribute can only be used if the engine type is "phrase_based"</i>
+    </td>
     <td> -- </td>
+    <td>With N cores, <i>2xN/3</i> (and at least <i>1</i>)</td>
+   </tr>
+  <tr>
+    <td valign="top"><b>gpus</b></td>
+    <td>Comma-separated list of the ids of the GPUS that the neural decoder will use.<br>
+     Example: <i>1,3,5</i><br>
+     <i>NOTE: This attribute can only be used if the engine type is "neural"</i>
+   </td>
+    <td>A single GPU id or a comma-separated list of GPU ids;<br>
+       '<i>none</i>' if no GPUs must be used</td>
     <td> 
-       <ul>
-       <li>if there is only one core: <i>1</i>;</li><br>
-       <li>if there are N cores: <i>2N/3</i>;</li>
-       </ul>
+       All the available GPUs
     </td>
    </tr>
    </table>
@@ -139,12 +200,12 @@ Here is an example of a fully configured "network" element.
 ```xml
 <node>
     ...
-    <network interface="10.5.10.237" port="5000">
+    <network  host="10.5.10.237" port="5000" interface="eth0">
          <api port="8888" root="test" />
          <join>
-              <member host="31.41.59.1" port="5015" />
-              <member host="31.41.59.2" port="5016" />
-              <member host="31.41.59.3" port="5017" />
+              <member host="31.41.59.1" port="5015"/>
+              <member host="31.41.59.2" port="5016"/>
+              <member host="31.41.59.3" port="5017"/>
          </join> 
     </network>
     ...
@@ -161,17 +222,23 @@ The attributes in the "**network**" node can be used to specify the general netw
     <th>Default value</th>
   </tr>
   <tr>
-    <td valign="top"><b>interface</b></td>
-    <td>The IP address of the network interface to use for cluster communication</td>
+    <td valign="top"><b>host</b></td>
+    <td>The IP address that this machine must be reachable at by the other cluster nodes</td>
     <td> -- </td>
-    <td>The IP address of first available network offered by the OS</td>
-  </tr>  
+    <td><i>The Ipv4 address of this machine</i></td>
+  </tr>            
   <tr>
     <td valign="top"><b>port</b></td>
     <td>The cluster communications logic port</td>
     <td> -- </td>
     <td><i>5016</i></td>
   </tr>            
+  <tr>
+    <td valign="top"><b>interface</b></td>
+    <td>The network interface where this machine will listen to cluster communication messages </td>
+    <td> -- </td>
+    <td>null</td>
+  </tr>  
 </table>
   
 &nbsp;     
@@ -308,12 +375,12 @@ Valid "**datastream**" attributes are:
   </tr>
   <tr>
     <td valign="top"><b>name</b></td>
-    <td> the name of the data stream this engine should interact with</td>
+    <td>The name of the data stream this engine should interact with.</td>
     <td> -- </td> 
     <td> 
       <ul>
-        <li><i>''</i> if <i>embedded</i> is true;</li>
-        <li><b>the data stream name is mandatory if <i>embedded</i> is <i>false</i></b></li>
+        <li>if <i>embedded</i> is <i>true</i>, the default name is an empty string <code>""</code>;</li>
+        <li>if <i>embedded</i> is <i>false</i> the name is mandatory;</li>
        </ul>
     </td>
   </tr>
@@ -344,41 +411,70 @@ Valid "**db**" attributes are:
        <th>Default Value</th>
     </tr>
     <tr>
+      <td valign="top"><b>enabled</b></td>
+      <td>It defines whether the engine should connect with a DB or not</td>
+      <td> 
+        <ul>
+          <li><i>true</i>: this engine must try to use a DB </li>
+          <li><i>false</i>: this engine must not try to use a DB</li>
+        </ul>
+      </td> 
+      <td><i>true</i></td>
+    </tr>
+    <tr>
+       <td valign="top"><b>host</b></td>
+       <td>the database host IP address or hostname</td>
+       <td> -- </td> 
+       <td><i>localhost</i></td>
+    </tr>
+    <tr>
+       <td valign="top"><b>port</b></td>
+       <td>the database port</td>
+       <td> -- </td> 
+       <td><i>9042</i></td>
+    </tr>
+    <tr>
+       <td valign="top"><b>name</b></td>
+       <td>the name of the database this engine should interact with</td>
+       <td> -- </td> 
+       <td> 
+         <ul>
+           <li>if <i>embedded</i> is <i>true</i>, the default name is <code>"default"</code>;</li>
+           <li>if <i>embedded</i> is <i>false</i> the database name is mandatory;</li>
+         </ul>
+       </td>
+     </tr>
+    <tr>
       <td valign="top"><b>embedded</b></td>
       <td>it defines whether the database belongs to an MMT engine or is a separate process</td>
       <td> 
         <ul>
-          <li><i>true</i>: the database is embedded in an engine. 
-                         If host is <i>localhost<i>, this engine will launch the database itself </li>
+          <li>
+             <i>true</i>: the database is embedded in an of the cluster.<br>
+                         If <code>host</code> is <i>localhost</i> this engine will launch the database itself.
+                         Only Cassandra DBs can be <i>embedded</i>.  
+          </li>
           <li><i>false</i>: this engine will connect to a running, separate database server</li>
         </ul>
       </td> 
       <td><i>true</i></td>
     </tr>
     <tr>
-    <tr>
-       <td valign="top"><b>host</b></td>
-       <td>the database host IP address or hostname</td>
-       <td> -- </td> 
-       <td><i>localhost</i></td>
-     </tr>
-     <tr>
-       <td valign="top"><b>port</b></td>
-       <td>the database port</td>
-       <td> -- </td> 
-       <td><i>9042</i></td>
-     </tr>
-     <tr>
-       <td valign="top"><b>name</b></td>
-       <td>the name of the database this engine should interact with</td>
-       <td> -- </td> 
-       <td> 
-         <ul>
-           <li><i>'default'</i> if <i>embedded</i> is true;</li>
-           <li><b> the database name is mandatory if <i>embedded</i> is <i>false</i></b></li>
-         </ul>
-       </td>
-     </tr>
+       <td valign="top"><b>type</b></td>
+       <td>the type of the DB to interact with</td>
+       <td>
+          <ul>
+             <li>
+                <i>mysql</i>:try to connect to a MySQL DB.<br>
+                 <i>MySQL interaction is only allowed for external DBs. 
+                    If type is "mysql", <code>embedded</code> must be false</i> 
+             </li>
+             <li><i>cassandra: try to connect to a Cassandra DB</i></li>
+          <ul>
+       </td> 
+       <td><i>cassandra</i></td>
+    </tr>
+
 </table>
 &nbsp;  
 &nbsp;  
