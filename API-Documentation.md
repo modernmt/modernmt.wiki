@@ -15,10 +15,10 @@ ModernMT comes with built in REST API that allows the user to control every sing
 * [[GET /memories/imports/:id|api-get-import-job]] - Retrieve the status of an import job
 
 ### Tags Projection
-* [[<code>GET /tags-projection</code>|api-project-tags]] - Guess the position of the tags in the provided translation
+* [[GET /tags-projection|api-project-tags]] - Guess the position of the tags in the provided translation
 
 ### Admin
-* [[<code>GET /</code>|api-get-server-metadata]] - Get the server metadata, such as the build number, version number and cluster topology.
+* [[GET /|api-get-server-metadata]] - Get the server metadata, such as the build number, version number and cluster topology.
 
 ## General Notes
 All APIs responses have a common structure that allows the user to quickly understand if the request returned a valid output or if an error occurred. This is the positive response wireframe:
