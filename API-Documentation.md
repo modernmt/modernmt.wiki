@@ -2,17 +2,17 @@ ModernMT comes with built in REST API that allows the user to control every sing
 
 ## Methods
 ### Translation
-* [[<code>GET /translate</code>|api-translate]] - Translate text
-* [[<code>GET /context-vector</code>|api-get-context-vector]] - Context Vector guessing from raw text
+* [[GET /translate</code>|api-translate]] - Translate text
+* [[GET /context-vector</code>|api-get-context-vector]] - Context Vector guessing from raw text
 
 ### Domain
-* [[<code>POST /memories</code>|api-create-memory]] - Create a new empty domain
-* [[<code>GET /memories/:id</code>|api-get-memory]] - Get a domain's metadata given its id
-* [[<code>PUT /memories/:id</code>|api-update-memory]] - Update a domain's metadata given its id
-* [[<code>PUT /memories/:id/corpus</code>|api-add-to-memory]] - Add parallel text to domain corpus
-* [[<code>DELETE /memories/:id</code>|api-delete-memory]] - Remove a domain from the system
-* [[<code>GET /memories</code>|api-list-all-memory]] - List all domains in the system
-* [[<code>GET /memories/imports/:id</code>|api-get-import-job]] - Retrieve the status of an import job
+* [[POST /memories|api-create-memory]] - Create a new empty memory
+* [[GET /memories/:id|api-get-memory]] - Get the metadata of a memory given its id
+* [[PUT /memories/:id|api-update-memory]] - Update the metadata of a memory given its id
+* [[PUT /memories/:id/corpus|api-add-to-memory]] - Add parallel text to memory corpus
+* [[DELETE /memories/:id|api-delete-memory]] - Remove a memory from the system
+* [[GET /memories|api-list-all-memories]] - List all memories in the system
+* [[GET /memories/imports/:id|api-get-import-job]] - Retrieve the status of an import job
 
 ### Tags Projection
 * [[<code>GET /tags-projection</code>|api-project-tags]] - Guess the position of the tags in the provided translation
