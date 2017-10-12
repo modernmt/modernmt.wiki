@@ -93,7 +93,7 @@ Here is an example of a fully configured "engine" XML element:
     <td valign="top"><b>type</b></td>
     <td> The engine type </td>
     <td> <i>'neural'<i> or <i>'phrase_based'<i> </td>
-    <td> <i>'phrase_based'<i> </td>
+    <td> -- </td>
   </tr>           
 </table>
 
