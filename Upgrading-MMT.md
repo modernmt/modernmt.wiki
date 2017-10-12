@@ -6,12 +6,10 @@ Please note that some old MMT engines might not be compatible with new MMT softw
   
 # Compatibility
 
-The latest MMT software version is 1.0.3.
-   
-- **1.0, 1.0.1 and 1.0.2 engines are directly compatible with the latest MMT version**: they do not require any update after upgrading the MMT software.
-- **15.0.1 engines can be ported to the latest MMT version**: execute ModernMT/extras/compatibility/model-port script on the engines you want to update, after upgrading your MMT software; 
-- **15.0.0 or older engines** are not compatible with the latest MMT version and cannot be updated.
-  
+The latest MMT software version is *2.0.0*.
+- **0.x.x and 1.x.x engines** are not compatible with the latest MMT version, due to the switch from phrase-based to *neural decoder*.
+- **15.0.1 engines** are not compatible with the latest MMT version, but they can be ported to 1.x.x MMT versions: execute ModernMT/extras/compatibility/model-port script on the engines you want to update, after upgrading your MMT software; 
+
 &nbsp;  
   
 
@@ -64,11 +62,11 @@ For more information, you can check the [install from source](https://github.com
 
 The MMT engine porting process depends on the version your MMT engines were originally created and trained. 
 
-## Porting 1.0.* engines
-1.0, 1.0.1 and 1.0.2 engines are directly compatible the latest MMT version: they do not require any update after upgrading the MMT software.
+## Porting 1.x.x engines
+1.x.x engines are not compatible with the latest MMT release, due to the switch from phrase-based decoder to *neural decoder*.
 
 ## Porting 15.0.1 engines   
-15.0.1 engines are not directly compatible with the latest MMT release but can be ported to this version.
+15.0.1 engines are not compatible with the latest MMT release. They can however be ported to version 1.x.x but can be ported to this version.
 
 To perform the porting, after upgrading your MMT software to the latest version just execute the script *<new_mmt_version_home>/extras/compatibility/model-port* on the engines you want to update:
 
