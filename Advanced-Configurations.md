@@ -172,7 +172,7 @@ The attributes in the "**network**" node can be used to specify the general netw
   </tr>  
   <tr>
     <td valign="top"><b>port</b></td>
-    <td>The cluster communications logic port </td>
+    <td>The cluster communications logic port</td>
     <td> -- </td>
     <td><i>5016</i></td>
   </tr>            
@@ -199,7 +199,7 @@ The configuration of the REST Server used to expose APIs can be set in a new "ap
    </tr>
    <tr>
      <td valign="top"><b>enabled</b></td>
-     <td>It defines wether the engine should expose REST APIs or not</td>
+     <td>It defines whether the engine should expose REST APIs or not</td>
      <td> 
        <ul>
          <li><i>true</i>: launch the REST server and expose APIs</li>
