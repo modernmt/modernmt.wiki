@@ -12,6 +12,7 @@
   * [[GET /translate|api-translate]]
   * [[GET /context-vector|api-get-context-vector]]
   * [[POST /memories|api-create-memory]]
+  * [[PUT /memories/:id|api-update-memory]] 
   * [[GET /memories/:id|api-get-memory]]
   * [[POST /memories/:id/corpus|api-add-to-memory]]
   * [[DELETE /memories/:id|api-delete-memory]]
