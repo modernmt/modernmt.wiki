@@ -49,7 +49,7 @@ If you need more data there is a good collection here:
 
 # Creating a large translation model
 
-You can create a 1B words engine in around 3 hours of training using 16 Cores and 30GB of RAM.
+You can create a 1B words phrase-based engine in around 3 hours of training using 16 Cores and 30GB of RAM.
 
 If you want to try, you can download the [WMT 10 Corpus](http://www.statmt.org/wmt10/training-giga-fren.tar) corpus from here:
 
