@@ -1,7 +1,8 @@
 ## Quick example
 ```bash
+
 curl -X GET http://localhost:8045/tags-projection \
-     -d "source=en" \ 
+     -d "source=en" \
      -d "target=it" \
      -d "text=<br>This is <b>a</b> test<br>." \
      -d "translation=Questo è un test." \
