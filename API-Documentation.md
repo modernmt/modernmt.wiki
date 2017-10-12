@@ -1,7 +1,3 @@
-***
-**DEPRECATED:** please notice that these APIs have been deprecated starting from MMT v2.0. Documentation of the new APIs will be available shortly.
-***
-
 ModernMT comes with built in REST API that allows the user to control every single feature of MMT via a simple and powerful interface.
 
 ## Methods
@@ -10,20 +6,19 @@ ModernMT comes with built in REST API that allows the user to control every sing
 * [[<code>GET /context-vector</code>|api-get-context-vector]] - Context Vector guessing from raw text
 
 ### Domain
-* [[<code>POST /domains</code>|api-create-domain]] - Create a new empty domain
-* [[<code>GET /domains/:id</code>|api-get-domain]] - Get a domain's metadata given its id
-* [[<code>PUT /domains/:id</code>|api-update-domain]] - Update a domain's metadata given its id
-* [[<code>PUT /domains/:id/corpus</code>|api-add-to-domain]] - Add parallel text to domain corpus
-* [[<code>DELETE /domains/:id</code>|api-delete-domain]] - Remove a domain from the system
-* [[<code>GET /domains</code>|api-list-all-domains]] - List all domains in the system
-* [[<code>GET /domains/imports/:id</code>|api-get-import-job]] - Retrieve the status of an import job
+* [[<code>POST /memories</code>|api-create-memory]] - Create a new empty domain
+* [[<code>GET /memories/:id</code>|api-get-memory]] - Get a domain's metadata given its id
+* [[<code>PUT /memories/:id</code>|api-update-memory]] - Update a domain's metadata given its id
+* [[<code>PUT /memories/:id/corpus</code>|api-add-to-memory]] - Add parallel text to domain corpus
+* [[<code>DELETE /memories/:id</code>|api-delete-memory]] - Remove a domain from the system
+* [[<code>GET /memories</code>|api-list-all-memory]] - List all domains in the system
+* [[<code>GET /memories/imports/:id</code>|api-get-import-job]] - Retrieve the status of an import job
 
 ### Tags Projection
 * [[<code>GET /tags-projection</code>|api-project-tags]] - Guess the position of the tags in the provided translation
 
 ### Admin
-* [[<code>GET /_build</code>|api-get-server-build]] - Get the build number of the server
-* [[<code>GET /_stat</code>|api-get-server-statistics]] - Get server statistics
+* [[<code>GET /</code>|api-get-server-metadata]] - Get the server metadata, such as the build number, version number and cluster topology.
 
 ## General Notes
 All APIs responses have a common structure that allows the user to quickly understand if the request returned a valid output or if an error occurred. This is the positive response wireframe:
