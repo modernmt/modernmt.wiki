@@ -11,7 +11,7 @@ The engine.xconf file is automatically generated during the engine creation and 
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <engine source-language="en" target-language="it" name="my_engine" type="phrase_based"/>
+    <engine source-language="en" target-language="it" type="phrase_based"/>
 </node>
 ```
 
