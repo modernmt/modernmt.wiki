@@ -5,7 +5,7 @@ ModernMT comes with built in REST API that allows the user to control every feat
 * [[GET /translate</code>|api-translate]] - Translate text
 * [[GET /context-vector</code>|api-get-context-vector]] - Context Vector guessing from raw text
 
-### Domain
+### Memory
 * [[POST /memories|api-create-memory]] - Create a new empty memory
 * [[GET /memories/:id|api-get-memory]] - Get the metadata of a memory given its id
 * [[PUT /memories/:id|api-update-memory]] - Update the metadata of a memory given its id
