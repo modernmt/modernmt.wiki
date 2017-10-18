@@ -40,7 +40,7 @@ None. The id of the import job is specified directly in the URL.
 </tr>
 <tr>
   <td valign="top"><b>dataChannel</b></td>
-  <td>The id of the data channel where this contribution was streamed by MMT</td>
+  <td>The id of the data channel where this contribution was written by MMT</td>
 </tr>
 <tr>
   <td valign="top"><b>begin</b></td>
