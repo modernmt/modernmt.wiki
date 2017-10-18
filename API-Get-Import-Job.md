@@ -1,6 +1,6 @@
 ## Quick example
 ```bash
-curl -X GET -H "MMT-apiKey:<my_api_key>" http://api.modernmt.eu/memories/imports/00000000-0000-0000-0000-000000000001 | python -mjson.tool
+curl -X GET http://localhost:8045/memories/imports/00000000-0000-0000-0000-000000000001 | python -mjson.tool
 
 {
     "data": {
