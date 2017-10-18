@@ -26,7 +26,7 @@ curl -X GET http://localhost:8045/context-vector \
 ```
 
 ## Description
-This method returns the Context Vector containing the best-matching domains and their scores for the provided content. The score is the *cosine similarity* between the given context, and that domain.
+This method returns the Context Vector containing the best-matching memories and their scores for the provided content. The score is the *cosine similarity* between the given context, and that memory.
 
 ## Resource URL
 http://localhost:8045/context-vector
