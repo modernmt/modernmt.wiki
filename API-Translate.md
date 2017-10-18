@@ -88,10 +88,6 @@ http://localhost:8045/translate
   <td>Source sentence word count.</td>
 </tr>
 <tr>
-  <td valign="top"><b>sourceWordCount</b></td>
-  <td>Source sentence word count.</td>
-</tr>
-<tr>
   <td valign="top"><b>targetWordCount</b></td>
   <td>Translation word count.</td>
 </tr>
