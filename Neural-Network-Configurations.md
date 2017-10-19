@@ -29,9 +29,16 @@ The parameters that can be manually set in this way include:
   <tr>
     <td valign="top"><b>rnn_type</b></td>
     <td>The type of recurrent neural network to build</td>
-    <td> <i>LSTM</i> or <i>GRU</i> </td>
+    <td><i>LSTM</i> or <i>GRU</i></td>
     <td><i>LSTM</i></td>
   </tr>      
+  <tr>
+    <td valign="top"><b>rnn_size</b></td>
+    <td>The hidden size of the recurrent unit</td>
+    <td> -- </td>
+    <td><i>500</i></td>
+  </tr>      
+
   <tr>
     <td valign="top"><b>word_vec_size</b></td>
     <td>The size of the word vectors to use</td>
