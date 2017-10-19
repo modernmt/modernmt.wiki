@@ -467,7 +467,7 @@ Valid "**db**" attributes are:
              <li>
                 <i>mysql</i>:try to connect to a MySQL DB.<br>
                  <i>MySQL interaction is only allowed for external DBs. 
-                    If type is "mysql", <code>embedded</code> must be false</i> 
+                    If <code>type</code> is "mysql", <code>embedded</code> must be false</i> 
              </li>
              <li><i>cassandra: try to connect to a Cassandra DB</i></li>
           <ul>
