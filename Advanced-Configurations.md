@@ -1,4 +1,4 @@
-The advanced configuration of an MMT engine can be manually set through **the XML file engine.xconf** located in mmt/engines/<your_engine_name>/engine.xconf.
+The advanced configuration of an MMT engine can be manually set through **the XML file engine.xconf** located in `<your_mmt_home>/engines/<your_engine_name>/engine.xconf`.
 
 You will find below information on how to properly configure an engine through the engine.xconf file.
 Or you can just [skip to some interesting configuration examples](#interesting-examples).
