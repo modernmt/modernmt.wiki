@@ -10,7 +10,7 @@ Your `create` command will then look like this:
 ./mmt create en it /path/to/your/data --neural --metadata /path/to/your/config_file
 
 ```
-The  `config_file` file has a simple key-value syntax where each line is like `option = value`.  
+The  `config_file` file has a simple key-value syntax where each line is in the format `option = value`.  
 The parameters that can be manually set int his way include:
 
 <table>
