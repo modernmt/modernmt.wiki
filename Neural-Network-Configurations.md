@@ -1,4 +1,4 @@
-*Warning: the parameters shown in this page should only be changed by experienced users with advanced knowledge in neural networks.*
+*Warning: the neural network configuration should only be changed in this page should only be changed by experienced users with advanced knowledge in neural networks.*
 
 As reported in [[our readme|https://github.com/ModernMT/MMT/blob/master/README.md]], to create a neural engine and train it with your data you can use command `./mmt create` with `--neural` option.
 This will create a neural decoder, and train it with the data in the specified folder. 
