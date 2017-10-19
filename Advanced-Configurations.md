@@ -325,7 +325,7 @@ Here is an example of a fully configured "datastream" element:
 ```xml
 <node>
    ...
-   <datastream enable="true" embedded="false" host="31.41.59.1" port="9999"/>
+   <datastream enabled="true" embedded="false" host="31.41.59.1" port="9999"/>
    ...
 </node>
 ```
@@ -396,7 +396,7 @@ Here is an example of a fully configured "db" element:
 ```xml
 <node>
    ...
-   <db enable="true" embedded="false" host="31.41.59.1" port="9444"/>
+   <db enabled="true" embedded="false" host="31.41.59.1" port="9444" type="mysql"/>
    ...
 </node>
 ```
