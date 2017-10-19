@@ -396,7 +396,7 @@ Here is an example of a fully configured "db" element:
 ```xml
 <node>
    ...
-   <db enabled="true" embedded="false" host="31.41.59.1" port="9444" type="mysql"/>
+   <db enabled="true" embedded="false" host="31.41.59.1" port="9444" type="mysql" name="mmtDB"/>
    ...
 </node>
 ```
