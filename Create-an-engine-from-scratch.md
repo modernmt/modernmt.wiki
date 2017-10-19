@@ -65,6 +65,27 @@ $ ./mmt create en fr wmt-train-dir
 
 The corpus contains 575,799,111 source tokens and 1,247,735,635 total words.
 
+# Engine Creation
+Once you have collected all the data you want to use for your engine, you need to create it.  
+
+To create a *phrase-based engine*, just open a shell and run:
+```bash
+./mmt create <your_source_language> <your_target_language> /path/to/your/data
+```
+
+If, instead, you want to create a *neural engine*, run:
+```bash
+./mmt create <your_source_language> <your_target_language> /path/to/your/data --neural
+```
+
+If you want your engine to handle more than one language pair, change your `<your_mmt_home>/engines/<your_engine_name>/engine.xconf` configuration file adding under XML element `engine` a child element `languages` with the needed `pair` nodes.
+You can find information and examples on this in our [[advanced configurations page|advanced-configurations]].
+
+Then, start your engine and import into it the data for your new language pairs using [[the corresponding REST API|api-add-to-memory]].
+
+If you want to manually set your neural network parameters, please read our [[neural configuration page|neural-network-configurations]]
+
+
 # Engine Tuning (optional)
 
 ModernMT engine translation quality can be increased by tuning its internal parameters providing unseen translation, called the `dev-set`. This process is very simple to run, but it can take several minutes, even hours depending on the size of the translation engine. 
