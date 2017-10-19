@@ -3,6 +3,7 @@
 * [[Create engine from scratch|create-an-engine-from-scratch]]
 * [[MMT Cluster|mmt-cluster]]
 * [[Advanced Configurations|advanced-configurations]]
+* [[Neural Configurations|neural-configurations]]
 * [[Ugrading MMT|Upgrading-MMT]]
 * [[FAQs|faqs]]
 
