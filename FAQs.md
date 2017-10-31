@@ -36,3 +36,9 @@ find engines/<your_engine_name>/models/ -type f -exec dd if={} of=/dev/null bs=1
 ```
 This will fill your OS RAM buffer with all the models for your engine.  
 This way your models will be accessed faster, boosting your performances since the very beginning of the engine runtime.
+
+
+### Q: Sometimes I have a problem with specific files when using them to train an engine, or when adding them to an already trained engine. Why does this happen? 
+
+A: That may depend on the encoding of your file. By design, ModernMT only supports UTF-8 encoded files. 
+If your files are not already encoded with UTF8, please convert them to UTF-8 before using them in MMT. 
