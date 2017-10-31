@@ -1,7 +1,9 @@
 # How to prepare your data
 
 The easy way to increase the quality is to add more in-domain data.
-MMT uses standard sentence aligned corpora, in the format of either TMX files or in couples of parallel files representing memories. 
+MMT uses standard sentence aligned corpora, in the format of either TMX files or in couples of parallel files representing memories.  
+
+Note: *by design, ModernMT requires corpora files to be UTF-8 encoded.* If your files are not already encoded in this format, please convert them to UTF-8 before trying to use them
 
 Example:
 ```
@@ -19,7 +21,6 @@ memory-name.(2 letters iso lang code|5 letters RFC3066)
 ```
 
 Note: memory-name must be [a-zA-Z0-9] only, without spaces.  
-Note: by design, ModernMT requires corpora files to be UTF-8 encoded.
 
 ## Add monolingual data
 
