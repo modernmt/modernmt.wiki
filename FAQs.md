@@ -40,5 +40,7 @@ This way your models will be accessed faster, boosting your performances since t
 
 ### Q: Sometimes I have a problem with specific files when using them to train an engine, or when adding them to an already trained engine. Why does this happen? 
 
-A: That may depend on the encoding of your file. By design, ModernMT only supports UTF-8 encoded files. 
+A: That may depend on the file structure or encoding.
+If the file is a TMX, please make sure that it follows the TMX structure rules.
+It may also depend on the file encoding; by design, ModernMT only supports UTF-8 encoded files. 
 If your files are not already encoded with UTF8, please convert them to UTF-8 before using them in MMT. 
