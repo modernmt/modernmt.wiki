@@ -151,7 +151,7 @@ Valid decoder attributes include:
 
 NOTE: the meaning of "multilingual engine" is different depending on the type of your engine.  
 
-A single phrase based engine, by itself, can only translate from one single language to another.
+A single **phrase based engine**, by itself, can only translate from one single language to another.
 To create a multilingual phrase-based system, thus, you need to:  
 - create as many separate engines as the translation directions you want to support
 - give them all an `engine.xconf` file specifying *all the translation directions*
@@ -162,7 +162,7 @@ This way, all the cluster nodes will be able to handle jobs for all translation 
 - transparently assign the jobs for other translation directions to the corresponding other cluster nodes.  
 
 
-On the contrary, a single neural engine can support *by itself* multiple language directions.
+On the contrary, a single **neural engine** can support *by itself* multiple language directions.
 The language pairs must be still enabled in the `engine.xconf` file as described above.
 
 
