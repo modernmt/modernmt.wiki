@@ -117,12 +117,12 @@ And here is an example of a fully configured "engine" XML element for a neural e
 
 
 ## Languages
-MMT engines are multilingual, meaning that a single engine can handle multiple (unidirectional) language pairs.
+ModernMT supports multilingual engines, meaning that a single engine can handle multiple (unidirectional) language pairs.
+
 If you want to enable multiple language pairs, you need to:
 - erase the default `source-language` and `target-language` attributes in your `<engine>` node;  
 - add a new `<languages>` child to your your `<engine>` node;  
 - add to `<languages>` as many `<pair>` nodes as the language pairs you want to enable, and set their `source` and `target` attributes to the corresponding language tags.
-
 
 ### Pair
 Each `<pair>` child under the `<languages>` node of `<engine>` represents a language pair that must be enabled for this engine. Valid pair attributes include: 
@@ -148,6 +148,23 @@ Valid decoder attributes include:
   </tr>  
   </table>
 &nbsp;      
+
+NOTE: the meaning of "multilingual engine" is different depending on the type of your engine.  
+
+A single phrase based engine, by itself, can only translate from one single language to another.
+To create a multilingual phrase-based system, thus, you need to:  
+- create as many separate engines as the translation directions you want to support
+- give them all an `engine.xconf` file specifying *all the translation directions*
+- connect the engines in a cluster  
+
+This way, all the cluster nodes will be able to handle jobs for all translation directions. Each single engine will: 
+- directly execute the jobs for their own language pair
+- transparently assign the jobs for other translation directions to the corresponding other cluster nodes.  
+
+
+On the contrary, a single neural engine can support *by itself* multiple language directions.
+The language pairs must be still enabled in the `engine.xconf` file as described above.
+
 
 
 ## Decoder
