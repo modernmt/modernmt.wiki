@@ -16,6 +16,9 @@ Create and train two separate neural engines like this:
 
 ```bash
 ./mmt create en it /path/to/your/en_it/files -e enit
+```
+
+```bash
 ./mmt create en de /path/to/your/en_de/files -e ende
 ```
 
