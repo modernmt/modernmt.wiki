@@ -34,7 +34,7 @@ mkdir -p engines/multilingual                  \
 ### Merge the *aligner* models.  
 To do this, just copy the contents the `/models/aligner` folders of your original engines:
 ```bash 
-cp -r engines/enit/models/aligner/* engines/multilingual/models/aligner
+cp -r engines/enit/models/aligner/* engines/multilingual/models/aligner \
 cp -r engines/ende/models/aligner/* engines/multilingual/models/aligner
 ```
 
@@ -43,7 +43,7 @@ cp -r engines/ende/models/aligner/* engines/multilingual/models/aligner
 To do this, just copy the contents the `/models/decoder` folders of your original engines:
 
 ```bash 
-cp -r engines/enit/models/decoder/* engines/multilingual/models/decoder
+cp -r engines/enit/models/decoder/* engines/multilingual/models/decoder \
 cp -r engines/ende/models/decoder/* engines/multilingual/models/decoder
 ```
 
