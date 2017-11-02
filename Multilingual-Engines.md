@@ -25,7 +25,10 @@ To create and deploy a multilingual neural engine:
 To do this, for each engine you have trained, copy the content of its `/models/aligner` folder in the `<your_mmt_home>/engines/neural/models/aligner` folder;
 
 - Merge the *decoder* models.  
-To do this, for each engine you have trained, copy the content of its `/models/decoder` folder in the `<your_mmt_home>/engines/neural/models/aligner` folder;
+To do this, for each engine you have trained, copy the content of its `/models/decoder` folder in the `<your_mmt_home>/engines/neural/models/decoder` folder;
+
+- Remove the *decoder* memories.  
+To do this, remove the `<your_mmt_home>/engines/neural/models/decoder/memory` folder;
 
 - Update the *decoder* configuration.  
 To to this, edit your `<your_mmt_home>/engines/neural/models/decoder/model.conf` file:
