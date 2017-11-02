@@ -27,7 +27,7 @@ mkdir -p engines/multilingual                  \
       -p engines/multilingual/models/aligner   \
       -p engines/multilingual/models/context   \
       -p engines/multilingual/models/db        \
-      -p engines/multilingual/models/decoder   \
+      -p engines/multilingual/models/decoder
 ```
 
 
