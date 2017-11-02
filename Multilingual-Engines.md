@@ -22,9 +22,7 @@ Create and train two separate neural engines like this:
 ### Create the filesystem structure for your engines
 After that, create the new folders for your multilingual engine. For instance, let's call it `multilingual`: 
 ```bash 
-mkdir -p engines/multilingual                  \
-      -p engines/multilingual/models           \
-      -p engines/multilingual/models/aligner   \
+mkdir -p engines/multilingual/models/aligner   \
       -p engines/multilingual/models/context   \
       -p engines/multilingual/models/db        \
       -p engines/multilingual/models/decoder
