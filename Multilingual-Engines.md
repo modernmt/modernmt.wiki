@@ -10,42 +10,59 @@ Differently from phrase-based engines, a single neural engine can support *by it
 
 Let's say you want to start an *en-it* and *en-de* engine.
 
-- First of all, create and train two separate neural engines like this:
-   * `./mmt create en it /path/to/your/en_it/files -e enit`
-   * `./mmt create en de /path/to/your/en_de/files -e ende`
+### Train engines
+First of all, open a shell in your ModernMT home folder.  
+Create and train two separate neural engines like this:
 
-- After that, create the new folders for your multilingual engine. For instance, let's call it `multilingual`: 
-   * `mkdir <your_mmt_home>/engines/multilingual`
-   * `mkdir <your_mmt_home>/engines/multilingual/models`
-   * `mkdir <your_mmt_home>/engines/multilingual/models/aligner`
-   * `mkdir <your_mmt_home>/engines/multilingual/models/context`
-   * `mkdir <your_mmt_home>/engines/multilingual/models/db`
-   * `mkdir <your_mmt_home>/engines/multilingual/models/decoder`
+```bash
+./mmt create en it /path/to/your/en_it/files -e enit
+./mmt create en de /path/to/your/en_de/files -e ende
+```
 
-- Merge the *aligner* models.  
+### Create the filesystem structure for your engines
+After that, create the new folders for your multilingual engine. For instance, let's call it `multilingual`: 
+```bash 
+mkdir -p multilingual
+      -p multilingual/models
+      -p multilingual/aligner
+      -p multilingual/context
+      -p multilingual/db
+      -p multilingual/decoder
+```
+
+
+### Merge the *aligner* models.  
 To do this, just copy the contents the `/models/aligner` folders of your original engines:
-   * `cp -R  <your_mmt_home>/engines/enit/models/aligner/* <your_mmt_home>/engines/multilingual/models/aligner`
-   * `cp -R  <your_mmt_home>/engines/ende/models/aligner/* <your_mmt_home>/engines/multilingual/models/aligner`
+```bash 
+cp -r engines/enit/models/aligner/* engines/multilingual/models/aligner
+cp -r engines/ende/models/aligner/* engines/multilingual/models/aligner
+```
 
-- Merge the *decoder* models.  
+
+### Merge the *decoder* models.  
 To do this, just copy the contents the `/models/decoder` folders of your original engines:
-   * `cp -R  <your_mmt_home>/engines/enit/models/decoder/* <your_mmt_home>/engines/multilingual/models/decoder`
-   * `cp -R  <your_mmt_home>/engines/ende/models/decoder/* <your_mmt_home>/engines/multilingual/models/decoder`
 
+```bash 
+cp -r engines/enit/models/decoder/* engines/multilingual/models/decoder
+cp -r engines/ende/models/decoder/* engines/multilingual/models/decoder
+```
 
-- Remove the *decoder* memories.  
+### Remove the *decoder* memories.  
 To do this, remove the contents from `<your_mmt_home>/engines/multilingual/models/decoder/memory` folder:
-   * `rm -r  <your_mmt_home>/engines/multilingual/models/decoder/memory/*`
+```bash 
+rm -r  engines/multilingual/models/decoder/memory/*
+```
 
 
-- Update the *decoder* configuration.  
+### Update the *decoder* configuration.  
 To to this, edit your `<your_mmt_home>/engines/multilingual/models/decoder/model.conf` file to make it contain a line for each language pair you want to support:
-   ```bash
-      model.en__it = model.en__it
-      model.en__de = model.en__de
-   ```
+```bash
+model.en__it = model.en__it
+model.en__de = model.en__de
+```
 
-- After that, create the `<your_mmt_home>/engines/multilingual/engine.xconf` file as described in our [advanced configurations page](advanced-configurations). It should look like this:
+### Configuration file  
+After that, create the `engines/multilingual/engine.xconf` file as described in our [advanced configurations page](advanced-configurations). It should look like this:
 
 ```bash
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
@@ -60,14 +77,18 @@ To to this, edit your `<your_mmt_home>/engines/multilingual/models/decoder/model
 </node>
 ```
 
-- Start the `multilingual` engine:
-`./mmt start -e multilingual`
 
 Congratulations! You have just completed your new multilingual engine!
+You can now start it: `./mmt start -e multilingual`
 
+### Test your multilingual engine
 You can test it asking it to translate in any of the supported language pairs:
    * ```curl "http://localhost:8045/translate?q=hello&source=en&target=it" | python -mjson.tool```
    * ```curl "http://localhost:8045/translate?q=hello&source=en&target=de" | python -mjson.tool```
 
-NOTE: the `multilingual` engine created in this way only contains the translation and alignment models from the original neural engines. It does not retain any of their memories for context analysis purposes.
-To restore those memories for context analysis too, you can just import those memories back with the [specific import API](api-add-to-memory).
+### What data does my multilingual engine contain now?
+The `multilingual` engine created in this way has inherited from the original engines: 
+- the decoder translation model
+- and alignment model
+
+It has not retained any of the original memories data for context analysis. To restore those memories for context analysis too, you can just import those memories back with the [specific import API](api-add-to-memory).
