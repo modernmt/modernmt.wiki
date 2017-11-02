@@ -6,7 +6,7 @@ Therefore, in a multilingual scenario we advice to employ neural engines.
 
 ## Multilingual neural engine ##
 
-Differently from phrase-based engines, a single neural engine can support *by itself* multiple language directions. The following example should explain in detail how to create and deploy a multilingual neural engine.
+Differently from phrase-based engines, a single neural engine can support *by itself* multiple language directions. The following example explains in detail how to create and deploy a multilingual neural engine.
 
 Let's say you want to start an *en-it* and *en-de* engine.
 
