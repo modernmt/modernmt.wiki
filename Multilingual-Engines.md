@@ -8,7 +8,7 @@ Therefore, in a multilingual scenario we advice to employ neural engines.
 
 Differently from phrase-based engines, a single neural engine can support *by itself* multiple language directions. The following example should explain in detail how to create and deploy a multilingual neural engine.
 
-Let's say you want to start an en-it and en-de engine.
+Let's say you want to start an *en-it* and *en-de* engine.
 
 - First of all, create and train two separate neural engines like this:
    * `./mmt create en it /path/to/your/en_it/files -e enit`
