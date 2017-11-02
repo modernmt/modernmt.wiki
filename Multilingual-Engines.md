@@ -69,5 +69,5 @@ You can test it asking it to translate in any of the supported language pairs:
    * ```curl "http://localhost:8045/translate?q=hello&source=en&target=it" | python -mjson.tool```
    * ```curl "http://localhost:8045/translate?q=hello&source=en&target=de" | python -mjson.tool```
 
-NOTE: the `multilingual` engine created in this way only retains the translation and alignment models from the original neural engines. It does not retain any of their memories for context analysis purposes.
+NOTE: the `multilingual` engine created in this way only contains the translation and alignment models from the original neural engines. It does not retain any of their memories for context analysis purposes.
 To restore those memories for context analysis too, you can just import those memories back with the [specific import API](api-add-to-memory).
