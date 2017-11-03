@@ -15,11 +15,11 @@ First of all, open a shell in your ModernMT home folder.
 Create and train two separate neural engines like this:
 
 ```bash
-./mmt create en it /path/to/your/en_it/files -e enit
+./mmt create en it /path/to/your/en_it/files -e enit --neural
 ```
 
 ```bash
-./mmt create en de /path/to/your/en_de/files -e ende
+./mmt create en de /path/to/your/en_de/files -e ende --neural
 ```
 
 ### Create the filesystem structure for your engines
