@@ -4,14 +4,39 @@ As reported in [[our readme|https://github.com/ModernMT/MMT/blob/master/README.m
 This will create a neural decoder, and train it with the data in the specified folder. 
 
 It is possible to set the neural network structure and its training parameters by editing a text configuration file, which can be loaded when you start the training using `--metadata` option.
+
+First of all, create your configuration file as a simple text file. 
+For instance, you can create it with command  
+`touch <your_mmt_home>/engines/your_engine/config_file`
+
+Then you need to fill the configuration file with the properties you want to set.
+The  `config_file` file has a simple key-value syntax where each line is in the format `option = value`.  
+
+Here is an example of configuration file (default values were used):
+
+```bash
+layers = 2
+rnn_type = LSTM
+rnn_size = 500
+word_vec_size = 500
+brnn_merge = sum
+brnn = True
+dropout = 0.3
+max_grad_norm = 5
+input_feed = 1
+optim = sgd
+tuning_max_learning_rate = 0.2
+tuning_max_epochs = 10
+```
+
 Your `create` command will then look like this:
 
 ```bash
 ./mmt create en it /path/to/your/data --neural --metadata /path/to/your/config_file
 
 ```
-The  `config_file` file has a simple key-value syntax where each line is in the format `option = value`.  
-The parameters that can be manually set in this way include:
+
+In the table below you will find the list of all the parameters that can be manually set in the configuration file:
 
 <table>
   <tr>
