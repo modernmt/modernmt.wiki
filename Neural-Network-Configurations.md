@@ -6,8 +6,7 @@ This will create a neural decoder, and train it with the data in the specified f
 It is possible to set the neural network structure and its training parameters by editing a text configuration file, which can be loaded when you start the training using `--metadata` option.
 
 First of all, create your configuration file as a simple text file. 
-For instance, you can create it with command  
-`touch /path/to/your/config_file`
+For instance, you can create it with command `touch /path/to/your/config_file`
 
 Then you need to fill the configuration file with the properties you want to set.
 The  `config_file` file has a simple key-value syntax where each line is in the format `option = value`.  
