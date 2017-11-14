@@ -43,4 +43,4 @@ This way your models will be accessed faster, boosting your performances since t
 A: That may depend on the file structure or encoding.
 If the file is a TMX, please make sure that it follows the TMX structure rules.
 It may also depend on the file encoding; by design, ModernMT only supports UTF-8 encoded files. 
-If your files are not already encoded with UTF8, please convert them to UTF-8 before using them in MMT. 
+If your files are not already encoded with UTF-8, please convert them to UTF-8 before using them in MMT. 
