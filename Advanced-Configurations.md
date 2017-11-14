@@ -208,7 +208,7 @@ Valid aligner attributes include:
   <tr>
     <td valign="top"><b>enabled</b></td>
     <td>It defines whether the engine should use a separate aligner.<br>
-      <i>NOTE: The aligner should not be disabled if the engine type is "phrase_based"</i>
+      <i>NOTE: The aligner should not be disabled unless the engine type is "neural" (in that case, it is possible to employ the neural internal model for alignment)</i>
     </td>
     <td><i>true</i> or <i>false</i></td>
     <td><i>true</i></td>
