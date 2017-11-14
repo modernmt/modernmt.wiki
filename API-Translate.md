@@ -67,6 +67,11 @@ http://localhost:8045/translate
   <td>If greater than zero, a list of the top n-best translations is returned. Default is 0.
       <br><br>Example: <i>10</i></td>
 </tr>
+<tr>
+  <td valign="top"><b>verbose</b><br><i>optional</i></td>
+  <td>If <code>true</code>, the response will be more detailed. Default is `false`.</td>
+</tr>
+
 </table>
 
 ## Response Fields
