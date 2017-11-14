@@ -191,7 +191,30 @@ Valid decoder attributes include:
    </table>
 &nbsp;      
      
+
+## Aligner
+
+Adding an "aligner" element allows to set the features of the aligner component to use. 
+Valid aligner attributes include:
+  <table>
+  <tr>
+    <th>Attribute name</th>
+    <th>Description</th>
+    <th>Valid Values</th>
+    <th>Default value</th>
+  </tr>
+  <tr>
+    <td valign="top"><b>enabled</b></td>
+    <td>It defines whether the engine should use a separate aligner.<br>
+      <i>NOTE: The aligner should not be disabled if the engine type is "phrase_based"</i>
+    </td>
+    <td><i>true</i> or <i>false</i></td>
+    <td><i>true</i></td>
+  </tr>  
+   </table>
+&nbsp;      
      
+
 # Network Configuration
 
 To define the network behaviour of the engine, add a **"network" XML element under "node"**.
