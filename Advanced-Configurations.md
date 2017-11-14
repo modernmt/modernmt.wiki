@@ -59,7 +59,7 @@ Here is an example of a fully configured "engine" XML element for a phrase based
     ...
     <engine source-language="en" target-language="it" name="my_engine" type="phrase_based">
         <decoder enabled="true" threads="8" />
-        <aligner enabled="false" />
+        <aligner enabled="true" />
     </engine>
     ...
   </node>
@@ -71,6 +71,7 @@ And here is an example of a fully configured "engine" XML element for a neural e
     ...
     <engine source-language="en" target-language="it" name="my_engine" type="neural">
         <decoder enabled="true" gpus="1,3,5" />
+        <aligner enabled="false" />
     </engine>
     ...
   </node>
