@@ -69,7 +69,7 @@ http://localhost:8045/translate
 </tr>
 <tr>
   <td valign="top"><b>verbose</b><br><i>optional</i></td>
-  <td>If <code>true</code>, the response will be more detailed. Default is `false`.</td>
+  <td>If <code>true</code>, the response will be more detailed. Default is <code>false</code>.</td>
 </tr>
 
 </table>
