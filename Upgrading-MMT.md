@@ -63,8 +63,8 @@ For more information, you can check the [install from source](https://github.com
 
 The MMT engine porting process depends on the version your MMT engines were originally created and trained. 
 
-## Porting 2.0 engines
-2.0 engines are directly compatible with the latest MMT release.
+## Porting 2.x.x engines
+2.x.x engines are directly compatible with the latest MMT release.
 
 ## Porting 1.x.x engines
 1.x.x engines are not compatible with the latest MMT release, due to the switch from phrase-based decoder to *neural decoder*.
