@@ -1,5 +1,10 @@
 # Frequently Asked Questions
 
+### Q: Can a single engine handle multiple languages? How can I run a multilingual engine?
+A: **Neural** engines can handle multiple language pairs. To deploy one multilingual neural engine, you can follow [this guide](https://github.com/ModernMT/MMT/wiki/Multilingual-Engines).  
+
+
+
 ### Q: How can I run multiple engines on the same machine?
 A: It's very easy. First, you can create your engines one by one with the `mmt create` command. 
 You must choose different names for the engines: if you don't, all engines will use the name "default" so each new engine will overwrite the previous one. You can choose engine names with the `-e` option in `mmt create`.
@@ -25,9 +30,32 @@ Example:
 $ ./mmt start -e engine1
 # ...and engine2 will use different values
 $ ./mmt start -e engine2 -p 8046 --cluster-port 5017 --datastream-port 9093 --db-port 9043
-```
+```  
   
-  
+
+### Q: During model training, how does MMT obtain and use validation and test sets?
+MMT extracts them randomly on the fly from the whole training corpus.
+By default:
+- 1200 sentence pairs are extracted as develop/validation set. They are stored in `ModernMT/engines/<your_engine>/data/dev`
+- 1200 sentence pairs are extracted as test set. They are stored in `ModernMT/engines/<your_engine>/data/test`
+
+During preprocessing the dev/validation set is used as Validation set in Neural Engine training (if not specified), or for development set for Phrase-Based tuning (if not specified).  
+The test set is used for ./mmt evaluate if no `--path` option is specified.  
+
+
+### Q: Is there any difference in the data needed to train the new neural engines, in comparison with the old phrase-based ones?
+
+A: Basically, both neural engines and phrase-based engines need parallel corpora for their training.  
+However, while phrase-based engines also needed **monolingual resources** to build their language models, neural engines do not need any monolingual data. If in your training corpora folder contains monolingual files, a neural engine will thus just ignore them.  
+
+
+### Q: When you import a TMX file to an engine, how does it process this file? Does it build on the current model and start training from there?
+
+A: Our Neural Engine it's basically made of two main components: the neural model and the translation memory manager.  
+The **neural model** is built during the training and after that moment, it won't change anymore: it is the baseline static model.  
+However, when you import a TMX file, it is added only to **the translation memory manager** and used for the adaptation. This way, we can use the most suitable the sentence pairs in each TM to adapt on the fly the neural (baseline-static) model, in order to improve the translation quality.  
+
+
 ### Q: I notice my engine is slower right after the startup, is there something I can do?
 A: Yes, you can perform a warm-up before starting your engine.  
 After your engine has been created, please run this command from your MMT root folder:
@@ -35,7 +63,7 @@ After your engine has been created, please run this command from your MMT root f
 find engines/<your_engine_name>/models/ -type f -exec dd if={} of=/dev/null bs=1024000 \;
 ```
 This will fill your OS RAM buffer with all the models for your engine.  
-This way your models will be accessed faster, boosting your performances since the very beginning of the engine runtime.
+This way your models will be accessed faster, boosting your performances since the very beginning of the engine runtime.  
 
 
 ### Q: Sometimes I have a problem with specific files when using them to train an engine, or when adding them to an already trained engine. Why does this happen? 
