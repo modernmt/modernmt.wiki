@@ -34,7 +34,7 @@ $ ./mmt start -e engine2 -p 8046 --cluster-port 5017 --datastream-port 9093 --db
   
 
 ### Q: During model training, how does MMT obtain and use validation and test sets?
-MMT extracts them randomly on the fly from the whole training corpus.
+A: MMT extracts them randomly on the fly from the whole training corpus.
 By default:
 - 1200 sentence pairs are extracted as develop/validation set. They are stored in `ModernMT/engines/<your_engine>/data/dev`
 - 1200 sentence pairs are extracted as test set. They are stored in `ModernMT/engines/<your_engine>/data/test`
