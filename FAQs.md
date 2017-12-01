@@ -73,7 +73,7 @@ If the file is a TMX, please make sure that it follows the TMX structure rules.
 It may also depend on the file encoding; by design, ModernMT only supports UTF-8 encoded files. 
 If your files are not already encoded with UTF-8, please convert them to UTF-8 before using them in MMT. 
 
-### Q: How does the Matecat Post-Editing Score output from the './mmt evaluate" command work?
+### Q: How does the Matecat Post-Editing Score, that is output from the './mmt evaluate" command, work?
 
 A: the Matecat score works in the same direction of the BLEU score. It is a similarity score 
 between MT output and reference, thus the higher it is the less one needs to post-edit.
