@@ -6,10 +6,10 @@ Please note that some old MMT engines might not be compatible with new MMT softw
   
 # Compatibility
 
-The latest MMT software version is *2.0.2*.
-- **2.x.x engines** are directly compatible with *2.0.2* engines.
+The latest MMT software version is *2.1*.
+- **2.0.x engines** are not directly compatible with the latest MMT version, due to changes in the internal decoder models. They can be automatically ported to the latest MMT version following [this step](https://github.com/ModernMT/MMT/wiki/Upgrading-MMT/_edit#porting-20x-engines).
+
 - **0.x.x and 1.x.x engines** are not compatible with the latest MMT version, due to the switch from phrase-based to *neural decoder*.
-- **15.0.1 engines** are not compatible with the latest MMT version, but they can be ported to 1.x.x MMT versions: execute ModernMT/extras/compatibility/model-port script on the engines you want to update, after upgrading your MMT software; 
 
 &nbsp;  
   
@@ -63,30 +63,19 @@ For more information, you can check the [install from source](https://github.com
 
 The MMT engine porting process depends on the version your MMT engines were originally created and trained. 
 
-## Porting 2.x.x engines
-2.x.x engines are directly compatible with the latest MMT release.
+## Porting 2.0.x engines
+Starting from version 2.1, our neural models were made a bit different from earlier versions in order to achieve higher performances and translation quality. To upgrade a 2.0.x engine to version 2.1, all you need to do is to run this command from your mmt home:
+
+`extras/porting/convert_from_v2.0.2_to_v2.1 --engine-path <path to your engine folder>`
+
+For instance:
+
+`extras/porting/convert_from_v2.0.2_to_v2.1 --engine-path engines/default`
+
 
 ## Porting 1.x.x engines
 1.x.x engines are not compatible with the latest MMT release, due to the switch from phrase-based decoder to *neural decoder*.
 
-## Porting 15.0.1 engines   
-15.0.1 engines are not compatible with the latest MMT release. They can however be ported to version 1.x.x but can be ported to this version.
-
-To perform the porting, after upgrading your MMT software to the latest version just execute the script *<new_mmt_version_home>/extras/compatibility/model-port* on the engines you want to update:
-
-```
-<new_mmt_version_home>/extras/compatibility/model-port 
-                                             -e <engine_name> 
-                                             --old-mmt-home <your_old_mmt_home> 
-                                             --new_mmt_home <your_new_mmt_home>
-```
-
-You should now find your upgraded engine in the new MMT home under the *engines* folder.
-It is ready to undergo ```./mmt create``` and ```mmt start``` commands.
-
-  
-## Porting 15.0.0 or older engines   
-15.0.0 engines or older are not compatible with the latest MMT software and can not be updated.
   
 &nbsp;  
    
