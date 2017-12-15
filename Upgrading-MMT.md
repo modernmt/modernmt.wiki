@@ -64,7 +64,9 @@ For more information, you can check the [install from source](https://github.com
 The MMT engine porting process depends on the version your MMT engines were originally created and trained. 
 
 ## Porting 2.0.x engines
-Starting from version 2.1, our neural models were made a bit different from earlier versions in order to achieve higher performances and translation quality. To upgrade a 2.0.x engine to version 2.1, all you need to do is to run this command from your mmt home:
+Starting from version 2.1, our neural models were made a bit different from earlier versions in order to achieve higher performances and translation quality.
+
+To upgrade a 2.0.x engine to version 2.1, all you need to do is to run this command from your mmt home:
 
 `extras/porting/convert_from_v2.0.2_to_v2.1 --engine-path <path to your engine folder>`
 
@@ -72,6 +74,7 @@ For instance:
 
 `extras/porting/convert_from_v2.0.2_to_v2.1 --engine-path engines/default`
 
+You may also need to update your CUDA drivers and PyTorch version. To do this, just follow the corresponding steps in our [installation guide](https://github.com/ModernMT/MMT/blob/master/INSTALL.md).
 
 ## Porting 1.x.x engines
 1.x.x engines are not compatible with the latest MMT release, due to the switch from phrase-based decoder to *neural decoder*.
