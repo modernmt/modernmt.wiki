@@ -172,8 +172,9 @@ Valid decoder attributes include:
   <tr>
     <td valign="top"><b>threads</b></td>
     <td>
-      The number of threads that the phrase-based decoder will use.<br>
-      <i>NOTE: This attribute can only be used if the engine type is "phrase_based"</i>
+      If the engine type is <i>phrase-based</i>, the decoder will use this amount of threads.<br>
+      If the engine type is <i>neural</i>, the decoder will run on CPU using this amount of threads.<br>
+      <i>NOTE: If the engine type is <i>neural</i>, in order to specify that it must run on CPUs it is also mandatory to set the <code>gpus</code> attribute to "none".</i>
     </td>
     <td> -- </td>
     <td>With N cores, <i>2xN/3</i> (and at least <i>1</i>)</td>
