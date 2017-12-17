@@ -75,7 +75,7 @@ For instance:
 `extras/porting/convert_from_v2.0.2_to_v2.1 --engine-path engines/default`
 
 You may also need to update your CUDA drivers and PyTorch version. To do this, just follow the corresponding steps in our [installation guide](https://github.com/ModernMT/MMT/blob/master/INSTALL.md).
-More in detail, this is the page section to [update CUDA drivers](https://github.com/ModernMT/MMT/blob/master/INSTALL.md#cuda-drivers-required-for-neural-engine), and this is the install page section to [update PyTorch](https://github.com/ModernMT/MMT/blob/master/INSTALL.md#pytorch-for-neural-engine-1).
+More in detail, this is the install page section to [update CUDA drivers](https://github.com/ModernMT/MMT/blob/master/INSTALL.md#cuda-drivers-required-for-neural-engine), and this is the section to [update PyTorch](https://github.com/ModernMT/MMT/blob/master/INSTALL.md#pytorch-for-neural-engine-1).
 
 ## Porting 1.x.x engines
 1.x.x engines are not compatible with the latest MMT release, due to the switch from phrase-based decoder to *neural decoder*.
