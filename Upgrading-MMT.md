@@ -8,7 +8,7 @@ Please note that some old MMT engines might not be compatible with new MMT softw
 
 The latest MMT software version is *2.2*.
 
--- **2.1 engines** are directly compatible with the latest MMT version.
+- **2.1 engines** are directly compatible with the latest MMT version.
 
 - **2.0.x engines** are not directly compatible with the latest MMT version, due to changes in the internal decoder models. They can be automatically ported to the latest MMT version following [this step](https://github.com/ModernMT/MMT/wiki/Upgrading-MMT/#porting-20x-engines).
 
