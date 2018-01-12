@@ -56,7 +56,15 @@ rm -r  engines/multilingual/models/decoder/memory/*
 
 
 ### Update the *decoder* configuration.  
-To to this, edit your `engines/multilingual/models/decoder/model.conf` file to make it contain a line for each language pair you want to support:
+To do this, edit your `engines/multilingual/models/decoder/model.conf` file.  
+`model.conf` must contain a line that associates each language pair to the relative path of the corresponding model files name (all the model files for a pair have same name and different extensions).
+
+```bash
+srcLang__trgLang = relative/path/and/model/files/name
+```
+
+In our example, the en->it model files have name `model.en__it`, and the en->de model files have name `model.en__de`; they are all in the same folder as `model.conf`.  
+Therefore, `model.conf` should look like this:
 ```bash
 en__it = model.en__it
 en__de = model.en__de
