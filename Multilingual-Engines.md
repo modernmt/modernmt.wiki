@@ -58,8 +58,8 @@ rm -r  engines/multilingual/models/decoder/memory/*
 ### Update the *decoder* configuration.  
 To to this, edit your `engines/multilingual/models/decoder/model.conf` file to make it contain a line for each language pair you want to support:
 ```bash
-model.en__it = model.en__it
-model.en__de = model.en__de
+en__it = model.en__it
+en__de = model.en__de
 ```
 
 ### Configuration file  
