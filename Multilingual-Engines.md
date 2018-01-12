@@ -71,9 +71,11 @@ en__de = model.en__de
 ```
 
 ### Configuration file  
-After that, create the `engines/multilingual/engine.xconf` file as described in our [advanced configurations page](advanced-configurations). It should look like this:
+After that, it is necessary to  create the `engines/multilingual/engine.xconf` file. To write a valid `engine.xconf` file, please follow our [advanced configurations page](advanced-configurations).
 
-```bash
+It should look like this:
+
+```xml
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
@@ -82,13 +84,13 @@ After that, create the `engines/multilingual/engine.xconf` file as described in 
           <pair source="en" target="it" />
           <pair source="en" target="de" />
       </languages>
+      <!-- Assuming that alignment was disabled during the initial engines training; set to true otherwise -->
+      <aligner enabled="false" />
    </engine>
 </node>
 ```
 
 
-Congratulations! You have just completed your new multilingual engine!
-You can now start it: `./mmt start -e multilingual`
 
 ### Test your multilingual engine
 You can test it asking it to translate in any of the supported language pairs:
