@@ -80,7 +80,7 @@ between MT output and reference, thus the higher it is the less one needs to pos
 
 ### Q: During engine creation, the pre-processing step throws a `Corpus not found` error. What can I do?
 
-In its cleaning phase, that is performed right before pre-processing, MMT filters out low quality segments from the input corpora because they may affect the overall quality of the resulting engine. 
+A: in its cleaning phase, that is performed right before pre-processing, MMT filters out low quality segments from the input corpora because they may affect the overall quality of the resulting engine. 
 The error you are experiencing is caused by the fact that, after cleaning, in your input corpora there were no segments left for the language direction of your engine.
 
 Of course, the first suggestion is to employ a higher quality corpus; if you don't have one, you can probably find some good corpora here: http://opus.nlpl.eu/
