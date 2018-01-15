@@ -78,3 +78,32 @@ If your files are not already encoded with UTF-8, please convert them to UTF-8 b
 A: the Matecat score works in the same direction of the BLEU score. It is a similarity score 
 between MT output and reference, thus the higher it is the less one needs to post-edit.
 
+### Q: During engine creation, the pre-processing step throws a `Corpus not found` error. What can I do?
+
+In its cleaning phase, that is performed right before pre-processing, MMT filters out low quality segments from the input corpora because they may affect the overall quality of the resulting engine. 
+The error you are experiencing is caused by the fact that, after cleaning, in your input corpora there were no segments left for the language direction of your engine.
+
+Of course, the first suggestion is to employ a higher quality corpus; if you don't have one, you can probably find some good corpora here: http://opus.nlpl.eu/
+
+Another possibility is to skip the cleaning phase. MMT allows to manually specify which steps to run during ./mmt create, so you can just specify all steps but the cleaning one. Please note that skipping the cleaning phase nay heavily affect resulting engine quality, though.
+
+- In **phrase-based engines**, the creation steps are clean_tms, preprocess, train_context, train_aligner, train_tm, train_lm. So, in order to execute the ./mmt create command skipping the `clean_tms` step, just open a bash in your MMT home folder and type:
+```bash
+./mmt create <your_src_lang> <your_trg_lang> /path/to/your_corpora -s \
+preprocess \
+train_context \
+train_aligner \
+train_tm \
+train_lm
+```
+
+- In **neural engines**, the creation steps are clean_tms, preprocess, train_context, train_aligner, build_memory, prepare_training_data, train_decoder. So, in order to execute the ./mmt create command skipping the `clean_tms` step, just open a bash in your MMT home folder and type:
+```bash
+./mmt create <your_src_lang> <your_trg_lang> /path/to/your_corpora --neural -s \
+preprocess \
+train_context \
+train_aligner \
+build_memory \
+prepare_training_data \
+train_decoder
+```
