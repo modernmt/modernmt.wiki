@@ -1,14 +1,11 @@
 Upgrading MMT means to update your MMT software to a new released version.  
 After updating your software, if you want to keep working with your already existing MMT engines, created and trained with an older MMT version, it might be necessary to port them too to the new version.  
 Please note that some old MMT engines might not be compatible with new MMT software: before upgrading your MMT software, please check the [engines compatibility paragraph](https://github.com/ModernMT/MMT/wiki/upgrading-mmt#compatibility).   
-   
-&nbsp; 
   
 # Compatibility
+The latest MMT software version is *2.3*.
 
-The latest MMT software version is *2.2*.
-
-- **2.1 engines** are directly compatible with the latest MMT version.
+- **2.1 and *2.2* engines** are directly compatible with the latest MMT version.
 
 - **2.0.x engines** are not directly compatible with the latest MMT version, due to changes in the internal decoder models. They can be automatically ported to the latest MMT version following [this step](https://github.com/ModernMT/MMT/wiki/Upgrading-MMT/#porting-20x-engines).
 
@@ -60,14 +57,12 @@ cd ..
 
 For more information, you can check the [install from source](https://github.com/ModernMT/MMT/blob/master/INSTALL.md#option-3---install-sources-on-your-server) section in the install page.
   
-&nbsp;  
-  
 # Porting old engines to the latest MMT version
 
 The MMT engine porting process depends on the version your MMT engines were originally created and trained. 
 
-## Porting 2.1 engines
-2.1 engines are directly compatible to the last MMT version. As a consequence, after updating the MMT software, 2.1 engines will work fine immediately.
+## Porting 2.2 or 2.1 engines
+2.2 and 2.1 engines are directly compatible to the last MMT version. As a consequence, after updating the MMT software, 2.2 or 2.1 engines will work fine immediately.
 
 ## Porting 2.0.x engines
 Starting from version 2.1, our neural models were made a bit different from earlier versions in order to achieve higher performances and translation quality.
