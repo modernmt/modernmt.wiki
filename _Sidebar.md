@@ -19,5 +19,4 @@
   * [[DELETE /memories/:id|api-delete-memory]]
   * [[GET /memories|api-list-all-memories]]
   * [[GET /memories/imports/:id|api-get-import-job]]
-  * [[GET /tags-projection|api-project-tags]]
   * [[GET /|api-get-server-metadata]]
