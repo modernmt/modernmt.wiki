@@ -8,8 +8,7 @@ curl -X DELETE http://localhost:8045/memories/1 | python -mjson.tool
 ```
 
 ## Description
-This method deletes the specified memory.
-**Note:** the current implementation of ModernMT is unable to delete the memory corpus from the translation models, so unfortunately this API cannot reduce their size.
+This method deletes the specified memory and all its content.
 
 ## Resource URL
 http://localhost:8045/memories/:id
