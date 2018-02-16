@@ -13,7 +13,7 @@ curl -X POST http://localhost:8045/memories -d "name=NewMemory" | python -mjson.
 ```
 
 ## Description
-This method creates a brand new empty memory.
+This method creates a new and empty memory.
 
 ## Resource URL
 http://localhost:8045/memories
