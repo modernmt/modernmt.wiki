@@ -12,7 +12,7 @@ curl -X PUT http://localhost:8045/memories/1?name=NewName | python -mjson.tool
 ```
 
 ## Description
-This method update and returns the memory metadata.
+This method updates and returns the memory metadata.
 
 ## Resource URL
 http://localhost:8045/memories/:id
