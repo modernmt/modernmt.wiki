@@ -3,7 +3,6 @@
 * [[MMT Cluster|mmt-cluster]]
 * [[Advanced Configurations|advanced-configurations]]
 * [[Multilingual Engines|multilingual-engines]]
-* [[Neural Network Configurations|neural-network-configurations]]
 * [[Ugrading MMT|Upgrading-MMT]]
 * [[FAQs|faqs]]
 
