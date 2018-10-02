@@ -3,6 +3,7 @@
 * [[MMT Cluster|mmt-cluster]]
 * [[Advanced Configurations|advanced-configurations]]
 * [[Multilingual Engines|multilingual-engines]]
+* [[Migration Guide|migration-guide]]
 * [[FAQs|faqs]]
 
 **Developer's Guide**
