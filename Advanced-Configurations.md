@@ -70,7 +70,6 @@ Here is an example of a fully configured "engine" XML element:
   <tr>
     <th>Description</th>
     <th>Valid Values</th>
-    <th>Default Value</th>
   </tr>
   <tr>
     <td valign="top"><b>source-language</b></td>
@@ -78,20 +77,12 @@ Here is an example of a fully configured "engine" XML element:
        The original language to translate from. <br>
        <i>NOTE: this field must not be used if the <languages> child is present</i>
     </td>
-    <td> -- </td>
-    <td> -- </td>
   </tr>      
   <tr>
     <td valign="top"><b>target-language</b></td>
     <td> The language to translate to </td>
-    <td> -- </td>
-    <td> -- </td>
   </tr>
 </table>
-
-**The `name` and `type` attributes are auto-generated at the engine creation and they should not be altered in any way**.
-&nbsp;      
-
 
 ## Languages
 ModernMT supports multilingual engines, meaning that a single engine can handle multiple (unidirectional) language pairs.
@@ -108,20 +99,14 @@ Valid decoder attributes include:
   <tr>
     <th>Attribute name</th>
     <th>Description</th>
-    <th>Valid Values</th>
-    <th>Default value</th>
   </tr>
   <tr>
     <td valign="top"><b>source</b></td>
     <td>The language tag of the source language of this pair</td>
-    <td> -- </td>
-    <td> -- </td>
   </tr>  
   <tr>
     <td valign="top"><b>target</b></td>
     <td>The language tag of the target language of this pair</td>
-    <td> -- </td>
-    <td> -- </td>
   </tr>  
   </table>
 &nbsp;      
@@ -151,13 +136,12 @@ Valid decoder attributes include:
       <i>NOTE: In order to specify that it must run on CPUs it is also mandatory to set the <code>gpus</code> attribute to "none".</i>
     </td>
     <td> -- </td>
-    <td>With N cores, <i>2xN/3</i> (and at least <i>1</i>)</td>
+    <td>(run on GPUs)</td>
    </tr>
   <tr>
     <td valign="top"><b>gpus</b></td>
     <td>Comma-separated list of the ids of the GPUS that the neural decoder will use.<br>
-     Example: <i>1,3,5</i><br>
-     <i>NOTE: This attribute can only be used if the engine type is "neural"</i>
+     Example: <i>1,3,5</i>
    </td>
     <td>A single GPU id or a comma-separated list of GPU ids;<br>
        '<i>none</i>' if no GPUs must be used</td>
@@ -182,8 +166,7 @@ Valid aligner attributes include:
   </tr>
   <tr>
     <td valign="top"><b>enabled</b></td>
-    <td>It defines whether the engine should use a separate aligner.<br>
-      <i>NOTE: The aligner should not be disabled unless the engine type is "neural" (in that case, it is possible to employ the neural internal model for alignment)</i>
+    <td>It defines whether the engine should use an aligner for Tag Projection API.<br>
     </td>
     <td><i>true</i> or <i>false</i></td>
     <td><i>true</i></td>
@@ -495,7 +478,7 @@ This is a sample configuration for an MMT engine named 'default' working alone a
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" type="<your_type"/>
+    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" />
 </node>
 ```
 
@@ -511,7 +494,7 @@ You can set the database and datastream as **not embedded** and you can also spe
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" type="<your_type"/>
+    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" />
     <datastream embedded="false" port="<your_data_stream_port>" />
     <db embedded="false" port="<your_db_port>" />
 </node>
@@ -541,7 +524,7 @@ For sake of simplicity let's say that all nodes use default ports and names, and
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" type="<your_type"/>
+    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" />
     <network>
          <join>
               <member host="31.41.59.3" port="5016" />
@@ -579,7 +562,7 @@ Here is the configuration of any node but the first:
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" type="<your_type"/>
+    <engine source-language="<your_src_lang>" target-language="<your_trg_lang>" />
     <network>
          <join>
               <member host="31.41.59.1" port="5016" />
