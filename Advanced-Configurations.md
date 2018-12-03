@@ -11,7 +11,7 @@ The engine.xconf file is automatically generated during the engine creation and 
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <engine source-language="en" target-language="it" type="phrase_based"/>
+    <engine source-language="en" target-language="it" />
 </node>
 ```
 
@@ -22,7 +22,7 @@ Here is an example of a configured file:
 <node xsi:schemaLocation="http://www.modernmt.eu/schema/config mmt-config-1.0.xsd"
       xmlns="http://www.modernmt.eu/schema/config"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <engine source-language="en" target-language="it" name="my_engine" type="phrase_based">
+    <engine source-language="en" target-language="it" name="my_engine">
         <decoder threads="5" />
     </engine>
     <network>
@@ -53,11 +53,11 @@ Please note that, if you launch again the `./mmt create` command for a certain e
 
 The general features of the engine are described in the **auto-generated "engine" XML element, child to the "node" XML element**.
 
-Here is an example of a fully configured "engine" XML element for a phrase based engine:
+Here is an example of a fully configured "engine" XML element:
 ```xml
   <node>
     ...
-    <engine source-language="en" target-language="it" name="my_engine" type="phrase_based">
+    <engine source-language="en" target-language="it" name="my_engine">
         <decoder enabled="true" threads="8" />
         <aligner enabled="true" />
     </engine>
@@ -105,13 +105,7 @@ And here is an example of a fully configured "engine" XML element for a neural e
     <td> The language to translate to </td>
     <td> -- </td>
     <td> -- </td>
-  </tr>           
-  <tr>
-    <td valign="top"><b>type</b></td>
-    <td> The engine type </td>
-    <td> <i>'neural'</i> or <i>'phrase_based'</i> </td>
-    <td> -- </td>
-  </tr>           
+  </tr>
 </table>
 
 **The `name` and `type` attributes are auto-generated at the engine creation and they should not be altered in any way**.
@@ -172,9 +166,8 @@ Valid decoder attributes include:
   <tr>
     <td valign="top"><b>threads</b></td>
     <td>
-      If the engine type is <i>phrase-based</i>, the decoder will use this amount of threads.<br>
-      If the engine type is <i>neural</i>, the decoder will run on CPU using this amount of threads.<br>
-      <i>NOTE: If the engine type is <i>neural</i>, in order to specify that it must run on CPUs it is also mandatory to set the <code>gpus</code> attribute to "none".</i>
+      The decoder will run on CPU using this amount of threads.<br>
+      <i>NOTE: In order to specify that it must run on CPUs it is also mandatory to set the <code>gpus</code> attribute to "none".</i>
     </td>
     <td> -- </td>
     <td>With N cores, <i>2xN/3</i> (and at least <i>1</i>)</td>
