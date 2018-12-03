@@ -57,7 +57,7 @@ Here is an example of a fully configured "engine" XML element:
 ```xml
   <node>
     ...
-    <engine source-language="en" target-language="it" name="my_engine" type="neural">
+    <engine source-language="en" target-language="it">
         <decoder enabled="true" gpus="1,3,5" />
         <aligner enabled="false" />
     </engine>
@@ -68,17 +68,10 @@ Here is an example of a fully configured "engine" XML element:
 
 <table>
   <tr>
-    <th>Attribute name</th>
     <th>Description</th>
     <th>Valid Values</th>
     <th>Default Value</th>
   </tr>
-  <tr>
-    <td valign="top"><b>name</b></td>
-    <td>The engine name</td>
-    <td> -- </td>
-    <td> <i>'default'</i> </td>
-  </tr>  
   <tr>
     <td valign="top"><b>source-language</b></td>
     <td> 
