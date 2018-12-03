@@ -57,18 +57,6 @@ Here is an example of a fully configured "engine" XML element:
 ```xml
   <node>
     ...
-    <engine source-language="en" target-language="it" name="my_engine">
-        <decoder enabled="true" threads="8" />
-        <aligner enabled="true" />
-    </engine>
-    ...
-  </node>
-```  
-
-And here is an example of a fully configured "engine" XML element for a neural engine:
-```xml
-  <node>
-    ...
     <engine source-language="en" target-language="it" name="my_engine" type="neural">
         <decoder enabled="true" gpus="1,3,5" />
         <aligner enabled="false" />
