@@ -8,7 +8,7 @@
 From the `docker` folder of ModernMT, launch the build:
 ```bash
 MMT_VERSION=<mmt-version>  # i.e. "v4.0"
-sudo docker build --build-arg MMT_VERSION=${MMT_VERSION} --tag modernmt/master:${MMT_VERSION} --tag modernmt/master:latest .
+sudo docker build --build-arg MMT_VERSION=master --tag modernmt/master:${MMT_VERSION} --tag modernmt/master:latest .
 
 # See the images just created
 sudo docker image ls
