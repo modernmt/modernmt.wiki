@@ -24,7 +24,7 @@ sudo docker push modernmt/master:latest
 
 Start the docker image just created:
 ```bash
-sudo docker run -v /tmp/:/tmp/ -it modernmt/master:${MMT_VERSION} bash
+sudo docker run -v /tmp/:/tmp/ --rm -it modernmt/master:${MMT_VERSION} bash
 ```
 
 From within the container pack the release folder:
