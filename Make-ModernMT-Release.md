@@ -8,7 +8,7 @@
 From the `docker` folder of ModernMT, launch the build:
 ```bash
 MMT_VERSION=<mmt-version>  # i.e. "v4.0"
-sudo docker build --build-arg MMT_VERSION=master --tag modernmt/master:${MMT_VERSION} --tag modernmt/master:latest .
+sudo docker build --no-cache --build-arg MMT_VERSION=master --tag modernmt/master:${MMT_VERSION} --tag modernmt/master:latest .
 
 # See the images just created
 sudo docker image ls
@@ -19,3 +19,17 @@ Finally publish the created images to DockerHub:
 sudo docker push modernmt/master:${MMT_VERSION}
 sudo docker push modernmt/master:latest
 ```
+
+# Create binary archive
+
+Start the docker image just created:
+```bash
+sudo docker run -v /tmp/:/tmp/ -it modernmt/master:${MMT_VERSION} bash
+```
+
+From within the container pack the release folder:
+```bash
+tar -cvzf /tmp/mmt-XXX-ubuntu.tar.gz /opt/mmt
+```
+
+Just `exit` the container and the archive is available in the system temp folder `/tmp/`.
