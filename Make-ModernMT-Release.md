@@ -29,7 +29,9 @@ sudo docker run -v /tmp/:/tmp/ --rm -it modernmt/master:${MMT_VERSION} bash
 
 From within the container pack the release folder:
 ```bash
-tar -cvzf /tmp/mmt-XXX-ubuntu.tar.gz /opt/mmt
+pushd /opt/
+tar -cvzf /tmp/mmt-XXX-ubuntu.tar.gz mmt
+popd
 ```
 
 Just `exit` the container and the archive is available in the system temp folder `/tmp/`.
