@@ -11,7 +11,7 @@ where the parameters `args` depend on the specific `ACTION`.
 * [[mmt create|CLI mmt create]]: create an engine
 
 ### Handle engines
-* [[mmt start| CLI mmt start]]: start an engine
+* [[mmt start|CLI mmt start]]: start an engine
 * [[mmt stop|CLI mmt stop]]: stop an engine
 * [[mmt status|CLI mmt status]]: monitor the status of the engines
 
