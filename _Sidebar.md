@@ -8,6 +8,7 @@
 
 **Developer's Guide**
 * [[Testing Framework|testing-framework]]
+* [[CLI Documentation|cli-documentation]] 
 * [[API Documentation|api-documentation]] 
   * [[GET /translate|api-translate]]
   * [[GET /context-vector|api-get-context-vector]]
