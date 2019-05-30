@@ -19,11 +19,11 @@ $> mmt status
 ```
 
 ## Description
-This command lists the available engines and the status of their components, which can be be *stopped* or *running*
+This command lists the available engines and the status of their components, which can be be **stopped** or **running**
 
 ## Parameters
 There are not paramers.
 
-## Note
+## Notes
 * As explained [[here|CLI mmt start]], more engines can be running contemporarily, but the ports they used must be different.
 
