@@ -1,0 +1,1 @@
+ModernMT comes with a Command Line Interface (CLI) that allows the user to control most of the features of MMT via a simple and powerful interface.
