@@ -33,7 +33,7 @@ There are not parameters.
 </tr>
 <tr>
   <td valign="top">Wrong parameter</td>
-  <td>mmt stop: error: unrecognized arguments: WrongParameter</td>
+  <td>mmt status: error: unrecognized arguments: WrongParameter</td>
 </tr>
 </table>
 
