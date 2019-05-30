@@ -11,19 +11,42 @@ This command stops a running engine.
 ## Parameters
 <table>
 <tr>
+  <td valign="top" width="15%"><b>Name</b></td>
+  <td valign="top" width="15%"><b>Value Type</b></td>
+  <td><b>Description</b></td>
+</tr>
+<tr>
   <td valign="top"><b>--engine</b><br><b>-e</b><br><i>optional</i></td>
+  <td valign="top"><b>string</b></td>
   <td>The engine to stop. Default: *default*<br><br>Example: <i>MyFirstEngine</i></td>
+</tr>
+<tr>
+  <td valign="top"><b>--forced</b><br><b>-f</b><br><i>optional</i></td>
+  <td valign="top">--</td>
+  <td>forced stop. <br> By default ModernMT will run a graceful shutdown trying to minimize the impact on the operations (i.e. fulfilling all pending translation requests before stopping the system). If this flag is specified the system will be forcefully halted. Default: <i>not set</i></td>
 </tr>
 </table>
 
 ## Errors
 <table>
 <tr>
-  <td valign="top">engine does not exist</td>
-  <td>Unexpected exception: Invalid engine name "MyThirdEngines", engine does not exist.</td>
+  <td valign="top" width="30%"><b>Situation</b></td>
+  <td valign="top"><b>Error</b></td>
 </tr>
 <tr>
-  <td valign="top">engine is not running</td>
-  <td>Unexpected exception: ModernMT engine "default" is not running.</td>
+  <td valign="top">Engine not existing</td>
+  <td>Unexpected exception: Invalid engine name "MyThirdEngine", engine does not exist.</td>
+</tr>
+<tr>
+  <td valign="top">Engine not running</td>
+  <td>Unexpected exception: ModernMT engine "MyFirstEngine" is not running.</td>
+</tr>
+<tr>
+  <td valign="top">Wrong parameter</td>
+  <td>mmt stop: error: unrecognized arguments: WrongParameter</td>
+</tr>
+<tr>
+  <td valign="top">Wrong value</td>
+  <td>mmt stop: error: unrecognized arguments: WrongValue</td>
 </tr>
 </table>
