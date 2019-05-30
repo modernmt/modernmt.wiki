@@ -50,10 +50,10 @@ This command stops a running engine.
 </tr>
 <tr>
   <td valign="top">Wrong parameter</td>
-  <td>mmt stop: error: unrecognized arguments: WrongParameter</td>
+  <td>error: unrecognized arguments: WrongParameter</td>
 </tr>
 <tr>
   <td valign="top">Wrong value</td>
-  <td>mmt stop: error: unrecognized arguments: WrongValue</td>
+  <td>error: unrecognized arguments: WrongValue</td>
 </tr>
 </table>
