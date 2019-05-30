@@ -17,15 +17,22 @@ This command stops a running engine.
 </tr>
 <tr>
   <td valign="top"><b>--engine</b><br><b>-e</b><br><i>optional</i></td>
-  <td valign="top"><b>string</b></td>
-  <td>The engine to stop. Default: *default*<br><br>Example: <i>MyFirstEngine</i></td>
+  <td valign="top">string</td>
+  <td>The engine to stop. Default: <i>default</i><br><br>Example: <i>MyFirstEngine</i></td>
 </tr>
 <tr>
   <td valign="top"><b>--forced</b><br><b>-f</b><br><i>optional</i></td>
   <td valign="top">--</td>
   <td>Forced stop. <br> By default ModernMT will run a graceful shutdown trying to minimize the impact on the operations (i.e. fulfilling all pending translation requests before stopping the system). If this flag is specified the system will be forcefully halted. Default: <i>not forced</i></td>
 </tr>
+<tr>
+  <td valign="top"><b>--help</b><br><b>-h</b><br><i>optional</i></td>
+  <td valign="top">--</td>
+  <td>Show help message and exit.</td>
+</tr>
 </table>
+
+
 
 ## Errors
 <table>
