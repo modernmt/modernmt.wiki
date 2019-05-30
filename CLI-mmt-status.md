@@ -52,7 +52,7 @@ This command monitors the status of all available engines and of their component
 </tr>
 <tr>
   <td valign="top">Wrong parameter</td>
-  <td>mmt status: error: unrecognized arguments: WrongParameter</td>
+  <td>error: unrecognized arguments: WrongParameter</td>
 </tr>
 </table>
 
