@@ -22,7 +22,21 @@ $> mmt status
 This command lists the available engines and the status of their components, which can be be **stopped** or **running**.
 
 ## Parameters
-There are not paramers.
+There are not parameters.
+
+
+## Errors
+<table>
+<tr>
+  <td valign="top" width="30%"><b>Situation</b></td>
+  <td valign="top"><b>Error</b></td>
+</tr>
+<tr>
+  <td valign="top">Wrong parameter</td>
+  <td>mmt stop: error: unrecognized arguments: WrongParameter</td>
+</tr>
+</table>
+
 
 ## Notes
 * As explained [[here|CLI mmt start]], more engines can be running contemporarily, but the ports they used must be different.
