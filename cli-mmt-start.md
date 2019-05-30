@@ -55,6 +55,11 @@ This command starts an engine.
   <td valign="top">string</td>
   <td>Custom location for node log file. Default: <i>not set</i><br><br>Example: <i>/MyPath/myFirstEngine.log</i></td>
 </tr>
+<tr>
+  <td valign="top"><b>--help</b><br><b>-h</b><br><i>optional</i></td>
+  <td valign="top">--</td>
+  <td>Show help message and exit.</td>
+</tr>
 </table>
 
 ## Errors
@@ -70,5 +75,13 @@ This command starts an engine.
 <tr>
   <td valign="top" width="30%">Engine already running</td>
   <td valign="top">ERROR Unexpected exception: ModernMT engine "default" is already running.</td>
+</tr>
+<tr>
+  <td valign="top">Wrong parameter</td>
+  <td>error: unrecognized arguments: WrongParameter</td>
+</tr>
+<tr>
+  <td valign="top">Wrong value</td>
+  <td>error: unrecognized arguments: WrongValue</td>
 </tr>
 </table>
