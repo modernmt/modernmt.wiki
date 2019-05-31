@@ -9,9 +9,13 @@
 **Developer's Guide**
 * [[Testing Framework|testing-framework]]
 * [[CLI Documentation|cli-documentation]] 
+  * [[mmt create|cli-mmt-create]]
   * [[mmt start|cli-mmt-start]]
   * [[mmt stop|cli-mmt-stop]]
   * [[mmt status|cli-mmt-status]]
+  * [[mmt translate|cli-mmt-translate]]
+  * [[mmt evaluate|cli-mmt-evaluate]]
+  * [[mmt memory|cli-mmt-memory]]
 * [[API Documentation|api-documentation]] 
   * [[GET /translate|api-translate]]
   * [[GET /context-vector|api-get-context-vector]]
