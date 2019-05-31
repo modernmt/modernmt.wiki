@@ -5,10 +5,16 @@ All commands are called from a shell as follows:
 ```
 mmt [-h] ACTION [args]
 ```
-where the parameters `args` depend on the specific `ACTION`.
+where the parameters `args` depend on the specific `ACTION` requested.
 
+All commands run without parameters or with parameter `-h` (or `--help`) show the help.
+
+Here are the available actions:
 ### Train
-* [[mmt create|CLI mmt create]]: create an engine
+* [[mmt create|CLI mmt create]]: create an engine; it sequentially executes the following actions:
+  * [[mmt clean|CLI mmt clean]]: clean the training data
+  * [[mmt datagen|CLI mmt datagen]]: prepare the training data for training
+  * [[mmt train|CLI mmt train]]: train
 
 ### Handle engines
 * [[mmt start|CLI mmt start]]: start an engine
