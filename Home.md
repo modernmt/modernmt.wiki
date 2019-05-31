@@ -9,8 +9,10 @@ ModernMT will overcome four technology barriers that still hinder the wide adopt
 * ModernMT will enable scalability of data and users so that no more expensive ad-hoc hardware installations are needed.
 * ModernMT will create a data collection infrastructure that accelerates the process of filling the data gap between large web companies and the machine translation industry.
 
-## Getting Started
+# Getting Started
 If you want to quickly install and run ModernMT, follow the steps in our [Readme](https://github.com/ModernMT/MMT#your-first-translation-with-mmt).
+
+You can find more details about the installation procedure go to the [[Installation]] page.
 
 Once tested the system with an example engine, we suggest to read our [[CLI Documentation]] and [[API Documentation]], you will find all the details about ModernMT Command Line Interface and REST API, respectively, fundamental if you want to start using ModernMT in your own translation process.
 
