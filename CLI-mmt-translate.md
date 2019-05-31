@@ -51,7 +51,7 @@ mmt translate [-h] [-s SOURCE_LANGUAGE] [-t TARGET_LANGUAGE]
 <tr>
   <td valign="top"><b>--engine</b><br><b>-e</b><br><i>optional</i></td>
   <td valign="top">string</td>
-  <td>The engine to translate. Default: <i>default</i><br><br>Example: <i>MyFirstEngine</i></td>
+  <td>The engine to use. Default: <i>default</i><br><br>Example: <i>MyFirstEngine</i></td>
 </tr>
 <tr>
   <td valign="top"><b>--source</b><br><b>-s</b><br><i>optional</i></td>
