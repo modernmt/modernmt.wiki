@@ -23,7 +23,7 @@ mmt start [-h] [-e ENGINE] [-v VERBOSITY] [-p API_PORT]
                  [--join-leader NODE_IP] [-d] [--log-file LOG_FILE]
 ```
 
-## Parameters
+## Optional Parameters
 <table>
 <tr>
   <td valign="top" width="20%"><b>Name</b></td>
