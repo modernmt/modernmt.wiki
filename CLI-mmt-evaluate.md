@@ -57,7 +57,7 @@ mmt evaluate [-h] [-s SOURCE_LANGUAGE] [-t TARGET_LANGUAGE]
   <td valign="top">The path to the test corpora. Default: <i>the automatically extracted sample</i> (see [[mmt create|CLI mmt create]]<br><br>Example: <i>MyTestBenchmark</i></td>
 </tr>
 <tr>
-  <td valign="top"><b>--path</b><br><i>mandatory</i></td>
+  <td valign="top"><b>--engine</b><br><b>-e</b><br><i>optional</i></td>
   <td valign="top">string</td>
   <td valign="top">The engine to use. Default: <i>default</i><br><br>Example: <i>MyFirstEngine</i></td>
 </tr>
@@ -99,7 +99,7 @@ mmt evaluate [-h] [-s SOURCE_LANGUAGE] [-t TARGET_LANGUAGE]
 <tr>
   <td valign="top"><b>--gt-key</b><br><i>optional</i></td>
   <td valign="top">string</td>
-  <td valign="top">A custom Google Translate API Key to use during evaluation. ModernMT comes with a key which has very limited quota. Default: <i>ModernMT GT API key</i></td>
+  <td valign="top">A custom Google Translate API Key to use for evaluating GT performance. If not set, a default quota-limited key is used. If set to "none", GT performance is not computed. Default: <i>not set</i></td>
 </tr>
 <tr>
   <td valign="top"><b>--help</b><br><b>-h</b><br><i>optional</i></td>
