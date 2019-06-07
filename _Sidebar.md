@@ -8,7 +8,6 @@
 * [[FAQs|faqs]]
 
 **Developer's Guide**
-* [[Testing Framework|testing-framework]]
 * [[CLI Documentation|cli-documentation]] 
   * [[mmt create|cli-mmt-create]]
   * [[mmt clean|cli-mmt-clean]]
