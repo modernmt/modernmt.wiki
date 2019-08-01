@@ -20,6 +20,14 @@ sudo docker push modernmt/master:${MMT_VERSION}
 sudo docker push modernmt/master:latest
 ```
 
+# Test the release
+
+Just lunch the docker container and then run tests in it:
+```bash
+sudo docker run --runtime=nvidia -v $MMT_HOME/test:/opt/mmt/test --rm -it modernmt/master:${MMT_VERSION} bash
+$ python3 test
+```
+
 # Create binary archive
 
 Start the docker image just created:
