@@ -169,7 +169,7 @@ Valid aligner attributes include:
     <td>It defines whether the engine should use an aligner for Tag Projection API.<br>
     </td>
     <td><i>true</i> or <i>false</i></td>
-    <td><i>true</i></td>
+    <td><i>false</i></td>
   </tr>  
    </table>
 &nbsp;      
