@@ -41,7 +41,7 @@ mmt start [-h] [-e ENGINE] [-v VERBOSITY] [-p API_PORT]
   <td valign="top">Log verbosity, with values ranging from 0 (only severe errors) to 3 (finest logging). Default: <i>0</i><br><br>Example: <i>MyFirstEngine</i></td>
 </tr>
 <tr>
-  <td valign="top"><b>----api-port</b><br><b>-a</b><br><i>optional</i></td>
+  <td valign="top"><b>--api-port</b><br><b>-p</b><br><i>optional</i></td>
   <td valign="top">int</td>
   <td valign="top">The public REST Api port. Default: <i>8045</i><br><br>Example: <i>18045</i></td>
 </tr>
