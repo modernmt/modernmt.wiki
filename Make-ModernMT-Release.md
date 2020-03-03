@@ -7,24 +7,24 @@
 
 From the `docker` folder of ModernMT, launch the build:
 ```bash
-MMT_VERSION=<mmt-version>  # i.e. "v4.0"
-sudo docker build --no-cache --build-arg MMT_VERSION=master --tag modernmt/master:${MMT_VERSION} --tag modernmt/master:latest .
+MMT_VERSION=<mmt-version>  # i.e. "4.4.2"
+./docker-build.sh -m master -v ${MMT_VERSION} --no-cache
 
 # See the images just created
-sudo docker image ls
+docker image ls
 ```
 
 Finally publish the created images to DockerHub:
 ```bash
-sudo docker push modernmt/master:${MMT_VERSION}
-sudo docker push modernmt/master:latest
+docker push modernmt/master:v${MMT_VERSION}
+docker push modernmt/master:latest
 ```
 
 # Test the release
 
 Just lunch the docker container and then run tests in it:
 ```bash
-sudo docker run --runtime=nvidia -v $MMT_HOME/test:/opt/mmt/test --rm -it modernmt/master:${MMT_VERSION} bash
+docker run --runtime=nvidia -v $MMT_HOME/test:/opt/mmt/test --rm -it modernmt/master:v${MMT_VERSION} bash
 $ python3 test
 ```
 
@@ -32,7 +32,7 @@ $ python3 test
 
 Start the docker image just created:
 ```bash
-sudo docker run -v /tmp/:/tmp/ --rm -it modernmt/master:${MMT_VERSION} bash
+docker run -v /tmp/:/tmp/ --rm -it modernmt/master:v${MMT_VERSION} bash
 ```
 
 From within the container pack the release folder:
