@@ -1,3 +1,5 @@
+*For the cloud-based ModernMT API, see https://www.modernmt.com/api/*
+
 ModernMT comes with built in REST API that allows the user to control every feature of MMT via a simple and powerful interface.
 
 ## Methods
